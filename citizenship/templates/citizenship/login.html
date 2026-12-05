@@ -1,0 +1,20 @@
+{% extends "citizenship/sso_base.html" %}
+
+{% block body %}
+    {% if user.is_authenticated %}
+        <p class="sso__note sso__note--info">Jau enbinalas/ā staita da <b>{{ user.get_username }}</b>, ēn/nā tfalits-samitis nēsti. Etidāti enbinants kar kīm settim.</p>
+    {% endif %}
+    <p class="sso__lede">Enbina kam tfalits-samiteis da neudantm geldām kmstaimares.</p>
+    <form method="post" action="{% url "citizenship:login" %}" novalidate>
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        {% include "citizenship/includes/sso_form.html" %}
+        <button type="submit" class="sso__submit">Enbina</button>
+    </form>
+{% endblock %}
+
+{% block card_foot %}
+    <footer class="sso__foot">
+        <p>Ēnu neudares? Ibē jau nemants stai Iswām fikmar ufafikiteis, makte <a href="{% url "citizenship:register" %}">qretei neudarm</a>.</p>
+    </footer>
+{% endblock %}

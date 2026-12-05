@@ -1,0 +1,197 @@
+/*
+ * Government admin portal — the Django admin dressed as part of kmst.ca.
+ * Mirrors the public site's tokens (kmstca/static/css/main.css): flag red leads,
+ * coal and blossom pink accent, Radio Canada throughout.
+ */
+
+:root,
+html[data-theme="light"] {
+  --red: #b52b2b;
+  --red-d: #8f2020;
+  --red-dd: #5c1414;
+  --coal: #181a1b;
+  --pink: #f6d6d4;
+  --tint: #fbf3f1;
+  --line: #ecd9d6;
+
+  --primary: var(--red-d);
+  --secondary: var(--red);
+  --accent: var(--pink);
+  --primary-fg: #fff;
+
+  --body-fg: #2b2d2e;
+  --body-bg: #fff;
+  --body-quiet-color: #6b6466;
+  --body-medium-color: #444;
+  --body-loud-color: var(--coal);
+
+  --header-color: var(--pink);
+  --header-branding-color: #fff;
+  --header-bg: var(--red-d);
+  --header-link-color: #fff;
+
+  --breadcrumbs-fg: #6b6466;
+  --breadcrumbs-link-fg: var(--red);
+  --breadcrumbs-bg: var(--tint);
+
+  --link-fg: var(--red);
+  --link-hover-color: var(--red-dd);
+  --link-selected-fg: var(--red-d);
+
+  --hairline-color: var(--line);
+  --border-color: #dcc4c0;
+  --error-fg: #b52b2b;
+
+  --message-info-bg: #ebeef2;
+  --message-success-bg: #e5f2ea;
+  --message-warning-bg: #f8efdc;
+  --message-error-bg: #fbecea;
+
+  --darkened-bg: var(--tint);
+  --selected-bg: #f4e3e0;
+  --selected-row: #fbe9f0;
+
+  --button-bg: var(--red);
+  --button-hover-bg: var(--red-d);
+  --default-button-bg: var(--red-d);
+  --default-button-hover-bg: var(--red-dd);
+  --close-button-bg: #3d4652;
+  --close-button-hover-bg: var(--coal);
+  --delete-button-bg: var(--red-dd);
+  --delete-button-hover-bg: #3d0d0d;
+
+  --object-tools-bg: var(--coal);
+  --object-tools-hover-bg: var(--red);
+
+  --font-family-primary: "Radio Canada", -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tint: #241a1a;
+    --line: #3a2a2a;
+    --primary: var(--red-dd);
+    --body-fg: #ececec;
+    --body-bg: #181414;
+    --body-quiet-color: #c4b8b8;
+    --body-medium-color: #ddd;
+    --body-loud-color: #fff;
+    --breadcrumbs-fg: #c4b8b8;
+    --breadcrumbs-link-fg: #f5a3a3;
+    --link-fg: #f5a3a3;
+    --link-hover-color: #fbd0d0;
+    --link-selected-fg: #f095b9;
+    --border-color: #4a3636;
+    --error-fg: #f5a3a3;
+    --message-info-bg: #272c33;
+    --message-success-bg: #1c3326;
+    --message-warning-bg: #3a2e18;
+    --message-error-bg: #3a2020;
+    --selected-bg: #2e2020;
+    --selected-row: #3a1f2b;
+    --close-button-bg: #3d4652;
+    --object-tools-bg: #3d4652;
+  }
+}
+
+html[data-theme="dark"] {
+  --tint: #241a1a;
+  --line: #3a2a2a;
+  --primary: var(--red-dd);
+  --body-fg: #ececec;
+  --body-bg: #181414;
+  --body-quiet-color: #c4b8b8;
+  --body-medium-color: #ddd;
+  --body-loud-color: #fff;
+  --breadcrumbs-fg: #c4b8b8;
+  --breadcrumbs-link-fg: #f5a3a3;
+  --link-fg: #f5a3a3;
+  --link-hover-color: #fbd0d0;
+  --link-selected-fg: #f095b9;
+  --border-color: #4a3636;
+  --error-fg: #f5a3a3;
+  --message-info-bg: #272c33;
+  --message-success-bg: #1c3326;
+  --message-warning-bg: #3a2e18;
+  --message-error-bg: #3a2020;
+  --selected-bg: #2e2020;
+  --selected-row: #3a1f2b;
+  --close-button-bg: #3d4652;
+  --object-tools-bg: #3d4652;
+}
+
+/* Coal strip with the flag, as on the public site */
+.gov-strip {
+  display: flex; align-items: center; gap: .6rem;
+  background: var(--coal); color: #d5d8dc;
+  font-size: .8125rem; padding: .35rem 40px;
+}
+.gov-strip__flag { width: 24px; height: 12px; outline: 1px solid rgba(255, 255, 255, .35); }
+.gov-strip a, .gov-strip a:visited { margin-left: auto; color: var(--pink); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Header */
+#header { padding-top: .75rem; padding-bottom: .75rem; }
+#site-name { margin: 0; }
+.gov-mark, .gov-mark:visited { display: inline-flex; align-items: center; gap: .7rem; color: #fff !important; text-decoration: none; }
+.gov-mark:hover { text-decoration: none; }
+.gov-mark__em { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #fff; color: var(--red); }
+.gov-mark__em svg { width: 30px; height: 29px; fill: currentColor; }
+.gov-mark__text { display: flex; flex-direction: column; line-height: 1.2; }
+.gov-mark__text b { font-weight: 600; font-size: 1.15rem; }
+.gov-mark__text small { font-size: .8rem; font-weight: 400; opacity: .8; }
+#user-tools { font-size: .8125rem; }
+#user-tools a { border-bottom: 0; text-decoration: underline; text-underline-offset: 2px; }
+#logout-form button { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Breadcrumbs: quiet tinted band under the red header */
+div.breadcrumbs { border-bottom: 1px solid var(--hairline-color); padding-top: .75rem; padding-bottom: .75rem; }
+div.breadcrumbs a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Headings */
+#content h1 { font-weight: 600; color: var(--body-loud-color); }
+.module h2, .module caption, .inline-group h2 { font-weight: 600; letter-spacing: .01em; }
+
+/* Softer, rounded surfaces like the site's cards */
+.module, .inline-group, fieldset.module, #changelist .changelist-form-container,
+#changelist-filter, .messagelist li, .letter {
+  border-radius: 10px;
+}
+.module { overflow: hidden; border: 1px solid var(--hairline-color); }
+#content-related { background: transparent; }
+.module caption { border-radius: 0; }
+#changelist-filter { overflow: hidden; border: 1px solid var(--hairline-color); }
+#changelist-filter h2 { background: var(--coal); color: #fff; }
+
+/* Buttons */
+.button, input[type=submit], input[type=button], .submit-row input, a.button,
+.object-tools a, .object-tools a:link, .object-tools a:visited, button {
+  border-radius: 6px;
+}
+.object-tools a { border-radius: 999px; }
+
+/* Focus ring in flag red */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--red); outline-offset: 2px;
+}
+
+/* Login card */
+.login #container { border-radius: 12px; overflow: hidden; border: 1px solid var(--hairline-color); }
+.login #header { justify-content: center; }
+.login .gov-strip { padding-left: 1.25rem; padding-right: 1.25rem; }
+
+/* Footer, echoing the site footer's coal band and blossom */
+#footer { padding: 0; }
+.gov-foot {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--coal); color: #d5d8dc; padding: 1.25rem 40px; margin-top: 2rem;
+}
+.gov-foot p { margin: 0; font-size: .8125rem; }
+.gov-foot__flag { width: 48px; height: 24px; outline: 1px solid rgba(255, 255, 255, .25); }
+.gov-foot__bloom { position: absolute; z-index: -1; right: -30px; top: -40px; width: 160px; height: auto; color: #fff; opacity: .06; transform: rotate(-12deg); }
+.login .gov-foot { display: none; }
+
+@media (max-width: 1024px) {
+  .gov-strip, .gov-foot { padding-left: 20px; padding-right: 20px; }
+}

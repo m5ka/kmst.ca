@@ -1,0 +1,15 @@
+{% if form.non_field_errors %}
+    <div class="sso__note sso__note--error" role="alert">
+        {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+{% endif %}
+{% for field in form %}
+    {% if field.is_hidden %}{{ field }}{% else %}
+    <div class="sso__field{% if field.errors %} is-error{% endif %}{% if field.name == "citizen_id" %} sso__field--id{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <span class="sso__optional">(walimnas)</span>{% endif %}</label>
+        {{ field }}
+        {% for error in field.errors %}<p class="sso__error" id="{{ field.auto_id }}_error">{{ error }}</p>{% endfor %}
+        {% if field.help_text %}<div class="sso__help">{{ field.help_text|safe }}</div>{% endif %}
+    </div>
+    {% endif %}
+{% endfor %}

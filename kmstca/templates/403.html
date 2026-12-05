@@ -1,0 +1,13 @@
+{% extends "error_base.html" %}
+
+{% block error_title %}Ēnu janaus{% endblock %}
+{% block error_code %}4<span class="lost__zero">0</span>3{% endblock %}
+{% block error_heading %}Ēnu janaus{% endblock %}
+{% block error_lede %}Staita ēnu gēteis ad glendantm ki laubam.{% if not request.user.is_authenticated %} Mage kelbetei enbinants.{% endif %}{% endblock %}
+
+{% block error_actions %}
+    {{ block.super }}
+    {% if not request.user.is_authenticated %}
+        <a href="{% url "citizenship:login" %}?next={{ request.get_full_path|urlencode }}"><i class="bx bx-user" aria-hidden="true"></i>&ensp;Mēn Samitis</a>
+    {% endif %}
+{% endblock %}

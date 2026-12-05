@@ -36,6 +36,8 @@ include = [
   "infodesk/**/*.py",
   "news/**/*.py",
   "search/**/*.py",
+  "citizenship/**/*.py",
+  "govadmin/**/*.py",
   "manage.py"
 ]
 exclude = [
@@ -43,6 +45,8 @@ exclude = [
   "home/migrations/*.py",
   "infodesk/migrations/*.py",
   "news/migrations/*.py",
+  "citizenship/migrations/*.py",
+  "govadmin/migrations/*.py",
   "kmstca/settings/*.py"
 ]
 line-length = 88

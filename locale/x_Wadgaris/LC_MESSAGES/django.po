@@ -1,0 +1,96 @@
+# Oderian translations of Django's built-in messages shown on the public site.
+msgid ""
+msgstr ""
+"Project-Id-Version: kmst.ca\n"
+"PO-Revision-Date: 2026-12-05 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Oderian\n"
+"Language: x-wadgaris\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# ── Form fields (all forms) ──────────────────────────────────────
+
+msgid "This field is required."
+msgstr "Naudinā esti kī falkā."
+
+msgid "Enter a valid email address."
+msgstr "Fiki daugunts tkistātim saitrūskes."
+
+#, python-format
+msgid ""
+"Ensure this value has at most %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at most %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+# ── Password advice (shown under password fields) ────────────────
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Ne mage uferi samā da aljai margatjai butei Iswām klaurūnā."
+
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Trfēti en Iswām klaurūnai edminsē %(min_length)d klārikam stantes."
+msgstr[1] "Trfēti en Iswām klaurūnai edminsē %(min_length)d klārikā stantes."
+
+msgid "Your password can’t be a commonly used password."
+msgstr "Ne mage Iswām klaurūnā unannā butei."
+
+msgid "Your password can’t be entirely numeric."
+msgstr "Ne mage Iswām klaurūnā flanē rīmātā butei."
+
+# ── Password errors (when a password is rejected) ────────────────
+
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr ""
+
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural ""
+"This password is too short. It must contain at least %d characters."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "This password is too common."
+msgstr ""
+
+msgid "This password is entirely numeric."
+msgstr ""
+
+# Account fields, named in "The password is too similar to the …" above.
+msgid "username"
+msgstr ""
+
+msgid "first name"
+msgstr ""
+
+msgid "last name"
+msgstr ""
+
+msgid "email address"
+msgstr ""
+
+# ── Change password page ─────────────────────────────────────────
+
+msgid "Old password"
+msgstr "Senā klaurūnā"
+
+msgid "New password"
+msgstr "Neujā klaurūnā"
+
+msgid "New password confirmation"
+msgstr "Arni neujām klaurūnām"
+
+msgid "Your old password was entered incorrectly. Please enter it again."
+msgstr "Weirē fikints stai Iswām senā klaurūnā. Etjē fiki."
+
+msgid "The two password fields didn’t match."
+msgstr "Samē ne kmgādās santi dwai klaurūnfalkās."

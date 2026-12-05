@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import django.conf.locale
+from django.utils.csp import CSP
 from environs import Env
 
 
@@ -23,6 +25,8 @@ INSTALLED_APPS = [
     "search",
     "news",
     "infodesk",
+    "citizenship",
+    "govadmin",
     "wagtail.contrib.forms",
     "wagtail.contrib.redirects",
     "wagtail.contrib.settings",
@@ -38,7 +42,9 @@ INSTALLED_APPS = [
     "modelcluster",
     "taggit",
     "django_filters",
-    "django.contrib.admin",
+    # SimpleAdminConfig: no autodiscovery onto Django's default admin site, which
+    # is deliberately not routed. The government portal is its own AdminSite.
+    "django.contrib.admin.apps.SimpleAdminConfig",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -53,9 +59,12 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "kmstca.middleware.AdminPortalGuardMiddleware",
+    "kmstca.middleware.AdminLanguageMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "kmstca.middleware.WebsiteMinifyHtmlMiddleware",
     "wagtail.contrib.redirects.middleware.RedirectMiddleware",
 ]
@@ -128,17 +137,104 @@ AUTH_PASSWORD_VALIDATORS = [
 
 AUTH_USER_MODEL = "kmstca.User"
 
-LOGIN_URL = "/admin/login/"
-LOGIN_REDIRECT_URL = "/admin/"
+# Username/password login with failed-attempt limits, used by every login page.
+AUTHENTICATION_BACKENDS = ["kmstca.auth.ThrottledModelBackend"]
+
+# Public sign-in is Mēn Samitis. The CMS and government admin portals each have
+# their own login pages under their own paths.
+LOGIN_URL = "citizenship:login"
+LOGIN_REDIRECT_URL = "citizenship:dashboard"
+WAGTAILADMIN_LOGIN_URL = "wagtailadmin_login"
+
+
+# Admin portal paths (no leading or trailing slash). Override per deployment.
+CMS_ADMIN_PATH = env.str("CMS_ADMIN_PATH", "cms-admin").strip("/")
+GOV_ADMIN_PATH = env.str("GOV_ADMIN_PATH", "gov-admin").strip("/")
+
+
+# Citizenship
+CITIZENSHIP_REGISTRATION_CODE_VALID_DAYS = env.int(
+    "REGISTRATION_CODE_VALID_DAYS", 90
+)
+
+# request.META key holding the client IP when behind a trusted reverse proxy,
+# e.g. "HTTP_X_FORWARDED_FOR". Leave unset when not behind a proxy, since the
+# header can otherwise be spoofed by clients.
+CLIENT_IP_HEADER = env.str("CLIENT_IP_HEADER", None)
+
+
+# Sessions and cookies
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_AGE = 60 * 60 * 8
+X_FRAME_OPTIONS = "DENY"
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "same-origin"
+CSRF_FAILURE_VIEW = "kmstca.views.csrf_failure"
+
+# Content Security Policy, in REPORT-ONLY mode: browsers log violations to the
+# console but block nothing. Browse the public site, both admin portals, the
+# Wagtail page editor (including previews and embeds) and Mēn Samitis with the
+# console open; add any legitimate sources that show up, then switch to
+# enforcing by renaming SECURE_CSP_REPORT_ONLY to SECURE_CSP.
+SECURE_CSP_REPORT_ONLY = {
+    "default-src": [CSP.SELF],
+    "script-src": [CSP.SELF],
+    # Wagtail's admin and some templates use inline style attributes.
+    "style-src": [
+        CSP.SELF,
+        CSP.UNSAFE_INLINE,
+        "https://fonts.googleapis.com",
+        "https://cdn.boxicons.com",
+    ],
+    "font-src": [CSP.SELF, "data:", "https://fonts.gstatic.com", "https://cdn.boxicons.com"],
+    "img-src": [CSP.SELF, "data:", "blob:"],
+    "media-src": [CSP.SELF],
+    "frame-src": [CSP.SELF, "https:"],  # Wagtail embeds (video providers etc.)
+    "connect-src": [CSP.SELF],
+    "object-src": [CSP.NONE],
+    "base-uri": [CSP.SELF],
+    "form-action": [CSP.SELF],
+    "frame-ancestors": [CSP.SELF],  # Wagtail's preview panel frames the site
+}
 
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = "en"
+# The public site is in Oderian. Django has no Oderian catalogue of its own, so
+# translations of its built-in messages live in locale/ (compiled to .mo
+# by `make messages`; Django refuses to start without a compiled catalogue for
+# LANGUAGE_CODE). The admin portals are always served in English, see
+# kmstca.middleware.AdminLanguageMiddleware.
+LANGUAGE_CODE = "x-wadgaris"
+LANGUAGES = [("x-wadgaris", "Oderian")]
 TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
+
+# Teach Django about the language so get_language_info() works for it.
+django.conf.locale.LANG_INFO = {
+    **django.conf.locale.LANG_INFO,
+    "x-wadgaris": {
+        "bidi": False,
+        "code": "x-wadgaris",
+        "name": "Oderian",
+        "name_local": "Oderian",
+    },
+}
+
+# Oderian translations of Django's built-in messages.
+#
+# Do not run `makemessages`: it rewrites the .po file from strings marked in this
+# project's code, and comments out every entry it can't find there, which is
+# all of Django's. If you ever start marking strings for translation, give them
+# their own directory first, listed before this one.
+LOCALE_PATHS = [BASE_DIR / "locale"]
+
+# Wagtail page content is in Oderian; the Wagtail admin UI stays in English.
+WAGTAIL_CONTENT_LANGUAGES = LANGUAGES
+WAGTAILADMIN_PERMITTED_LANGUAGES = [("en", "English")]
 
 
 # Static files (CSS, JavaScript, Images)

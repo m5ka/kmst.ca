@@ -1,0 +1,22 @@
+{% extends "citizenship/base.html" %}
+{% load oderian %}
+
+{% block body %}
+    <table aria-label="Iswām tfalits-staukā">
+        <tbody>
+            <tr><th scope="row">Tfalits-samitis</th><td><code>{{ citizen.citizen_id }}</code></td></tr>
+            <tr><th scope="row">Namanes/nīs</th><td>{{ citizen.given_names }}</td></tr>
+            <tr><th scope="row">Tkinamar</th><td>{{ citizen.family_name }}</td></tr>
+            <tr><th scope="row">Brtideinas</th><td>{{ citizen.date_of_birth|oderian_date }}</td></tr>
+            {% if citizen.place_of_birth %}<tr><th scope="row">Brtistātis</th><td>{{ citizen.place_of_birth }}</td></tr>{% endif %}
+        </tbody>
+    </table>
+    <p>Ibē weirā esti kī margatjā, rādi kam kmstaimari.</p>
+    <div class="p-form p-form--inline">
+        <a class="p-button" href="{% url "citizenship:password_change" %}">Wandi klaurūnām</a>
+        <form method="post" action="{% url "citizenship:logout" %}" style="display:inline">
+            {% csrf_token %}
+            <button type="submit" class="p-button--base">Usbina</button>
+        </form>
+    </div>
+{% endblock %}

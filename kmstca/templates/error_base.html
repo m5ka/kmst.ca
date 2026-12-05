@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+{% comment %}
+    Full-window red hero shared by error and access screens. Child templates fill
+    error_code, error_heading, error_lede and optionally error_body / error_actions.
+{% endcomment %}
+
+{% block title %}{% block error_title %}{% endblock %}{% endblock %}
+
+{% block body_class %}template-error{% endblock %}
+
+{% block page_header %}
+    {% wagtail_site as current_site %}
+    <section class="hero lost">
+        <svg class="bloom" viewBox="0 0 164 158" aria-hidden="true"><use href="#blossom" fill="currentColor"/></svg>
+        <svg class="sky-star" style="width:44px;height:42px;left:12%;top:18%" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="sky-star" style="width:22px;height:21px;left:20%;top:38%" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="sky-star" style="width:18px;height:17px;left:82%;top:58%" aria-hidden="true"><use href="#star"/></svg>
+        <span class="lost__petal" style="left:44%;top:12%" aria-hidden="true"></span>
+        <span class="lost__petal" style="left:58%;top:6%;animation-delay:3s" aria-hidden="true"></span>
+        <span class="lost__petal" style="left:51%;top:20%;animation-delay:6s" aria-hidden="true"></span>
+        <div class="row"><div class="col-12">
+            <div class="lost__inner">
+                <p class="lost__code" aria-hidden="true">{% block error_code %}{% endblock %}</p>
+                <h1 class="p-heading--2">{% block error_heading %}{% endblock %}</h1>
+                <p class="lede">{% block error_lede %}{% endblock %}</p>
+                {% block error_body %}{% endblock %}
+                <nav class="pop" aria-label="kmst.ca">
+                    {% block error_actions %}
+                        <a href="{% if current_site %}{% pageurl current_site.root_page %}{% else %}/{% endif %}"><i class="bx bx-home" aria-hidden="true"></i>&ensp;kmst.ca</a>
+                        {% for item in current_site.root_page.get_children.live.in_menu %}
+                            <a href="{% pageurl item %}">{{ item.title }}</a>
+                        {% endfor %}
+                    {% endblock %}
+                </nav>
+            </div>
+        </div></div>
+        <svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+            <path class="w1" d="M0 22 C260 0 520 40 820 20 S1260 4 1440 16 V64 H0z"/>
+            <path class="w2" d="M0 40 C320 22 660 58 1000 38 S1340 28 1440 34 V72 H0z"/>
+        </svg>
+    </section>
+{% endblock %}
+
+{% block content %}{% endblock %}

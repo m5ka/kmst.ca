@@ -1,0 +1,17 @@
+{% extends "citizenship/sso_base.html" %}
+
+{% block body %}
+    <p class="sso__lede">Da qrantm neudarm Mēn Samiteis, trfēti Iswām tfalits-samiteis a rūnās ufafikiteis, nā skale anjants staitei en da Iswām tkistātim slālei fikmari. Gētas esti sanjē ainas neudār ad tfalitm.</p>
+    <form method="post" action="{% url "citizenship:register" %}" novalidate>
+        {% csrf_token %}
+        {% include "citizenship/includes/sso_form.html" %}
+        <button type="submit" class="sso__submit">Qre neudarm</button>
+    </form>
+{% endblock %}
+
+{% block card_foot %}
+    <footer class="sso__foot">
+        <p>Ibē nemants ne stai Iswām fikmar, we jau witrauktā esti rūnā, rādi kam kmstaimari ad iskantm neujām.</p>
+        <p>Jau ufafikilas/ā? <a href="{% url "citizenship:login" %}">Enbina</a>.</p>
+    </footer>
+{% endblock %}

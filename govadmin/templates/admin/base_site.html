@@ -1,0 +1,47 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% comment %}
+    Only the government admin portal renders Django admin templates (the default
+    admin site is not routed), so this override dresses it in the kmst.ca design.
+{% endcomment %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title }}{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Radio+Canada:ital,wght@0,300..700;1,300..700&display=swap">
+<link rel="stylesheet" href="{% static "govadmin/css/government_admin.css" %}">
+{% endblock %}
+
+{% block header %}
+{% include "includes/symbols.html" %}
+<div class="gov-strip">
+    <svg class="gov-strip__flag" aria-hidden="true"><use href="#flag"/></svg>
+    <span>Kmstaimar Kasnanīs</span>
+    <a href="/">kmst.ca</a>
+</div>
+{{ block.super }}
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+    <a class="gov-mark" href="{% url "admin:index" %}">
+        <span class="gov-mark__em" aria-hidden="true"><svg viewBox="0 0 164 158"><use href="#blossom"/></svg></span>
+        <span class="gov-mark__text"><b>{{ site_title }}</b><small>kmst.ca</small></span>
+    </a>
+</div>
+{% if user.is_anonymous %}
+    {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
+
+{% block footer %}
+<div class="gov-foot">
+    <svg class="gov-foot__bloom" viewBox="0 0 164 158" aria-hidden="true"><use href="#blossom" fill="currentColor"/></svg>
+    <svg class="gov-foot__flag" role="img" aria-label="Brattēn Kasnanīs"><use href="#flag"/></svg>
+    <p>{{ site_header }}</p>
+</div>
+{% endblock %}

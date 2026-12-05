@@ -1,0 +1,17 @@
+{% if form.non_field_errors %}
+    <div class="p-notification--negative" role="alert">
+        <div class="p-notification__content">
+            {% for error in form.non_field_errors %}<p class="p-notification__message">{{ error }}</p>{% endfor %}
+        </div>
+    </div>
+{% endif %}
+{% for field in form %}
+    <div class="p-form__group p-form-validation{% if field.errors %} is-error{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <small>(walimnas)</small>{% endif %}</label>
+        <div class="p-form__control">
+            {{ field }}
+            {% for error in field.errors %}<p class="p-form-validation__message">{{ error }}</p>{% endfor %}
+            {% if field.help_text %}<div class="p-form-help-text">{{ field.help_text|safe }}</div>{% endif %}
+        </div>
+    </div>
+{% endfor %}

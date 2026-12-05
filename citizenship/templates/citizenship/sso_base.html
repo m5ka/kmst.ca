@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags %}
+{% comment %}
+    Focused sign-in layout for Mēn Samitis: the official-site strip stays (it is
+    how people recognise a genuine government page), the site navigation and
+    footer go, and the form sits on an identity-document card.
+{% endcomment %}
+
+{% block title %}{{ heading|default:"Mēn Samitis" }}{% endblock %}
+{% block title_suffix %}| Mēn Samitis{% endblock %}
+
+{% block body_class %}template-sso{% endblock %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static "citizenship/css/samitis.css" %}">{% endblock %}
+
+{% block site_nav %}{% endblock %}
+{% block page_header %}{% endblock %}
+
+{% block content %}
+    {% wagtail_site as current_site %}
+    <div class="sso">
+        <svg class="sso__bloom" viewBox="0 0 164 158" aria-hidden="true"><use href="#blossom" fill="currentColor"/></svg>
+        <a class="sso__back" href="{% if current_site %}{% pageurl current_site.root_page %}{% else %}/{% endif %}"><i class="bx bx-arrow-left" aria-hidden="true"></i>&ensp;kmst.ca</a>
+
+        <article class="sso__card">
+            <header class="sso__band">
+                <svg class="sso__guilloche" viewBox="0 0 400 168" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <span class="sso__seal" aria-hidden="true"><svg viewBox="0 0 164 158"><use href="#blossom"/></svg></span>
+                <p class="sso__wordmark">Mēn Samitis</p>
+            </header>
+
+            <div class="sso__body">
+                <h1 class="sso__title">{{ heading }}</h1>
+                {% for message in messages %}
+                    <p class="sso__note sso__note--{{ message.level_tag|default:"info" }}" role="status">{{ message }}</p>
+                {% endfor %}
+                {% block body %}{% endblock %}
+            </div>
+
+            {% block card_foot %}{% endblock %}
+        </article>
+
+        <p class="sso__issuer"><svg aria-hidden="true"><use href="#flag"/></svg>{{ settings.kmstca.SiteSettings.copyright|default:"Kasnanī" }}</p>
+    </div>
+{% endblock %}
+
+{% block site_footer %}{% endblock %}
+
+{% block extra_js %}<script src="{% static "citizenship/js/samitis.js" %}" defer></script>{% endblock %}

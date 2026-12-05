@@ -53,6 +53,7 @@
             </div></div>
         </div>
 
+        {% block site_nav %}
         <header id="navigation" class="p-navigation is-dark cas">
             <div class="p-navigation__row--25-75">
                 <div class="p-navigation__banner">
@@ -88,12 +89,13 @@
                             <li class="p-navigation__item"><a class="p-navigation__link" href="{% url "search" %}"><i class="p-icon--search is-light"></i>&ensp;Sagitis</a></li>
                         {% endblock nav_search %}
                         {% if current_site.is_default_site %}
-                            <li class="p-navigation__item"><a class="p-navigation__link" href="#"><i class="p-icon--user is-light"></i>&ensp;Mēn Samitis</a></li>
+                            <li class="p-navigation__item"><a class="p-navigation__link" href="{% url "citizenship:dashboard" %}"><i class="p-icon--user is-light"></i>&ensp;Mēn Samitis</a></li>
                         {% endif %}
                     </ul>
                 </nav>
             </div>
         </header>
+        {% endblock site_nav %}
 
         <main id="main">
             {% block page_header %}
@@ -107,6 +109,7 @@
             {% block content %}{% endblock %}
         </main>
 
+        {% block site_footer %}
         <footer class="foot">
             <svg class="bloom" viewBox="0 0 164 158" aria-hidden="true"><use href="#blossom" fill="currentColor"/></svg>
             <div class="row">
@@ -127,6 +130,7 @@
                 <div class="col-12 base">&copy;{% now "Y" %} {{ settings.kmstca.SiteSettings.copyright|default:"Kasnanī" }}</div>
             </div>
         </footer>
+        {% endblock site_footer %}
 
         <script src="{% static "js/main.js" %}" defer></script>
         {% block extra_js %}{% endblock %}

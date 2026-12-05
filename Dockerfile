@@ -19,6 +19,7 @@ RUN apt-get update --yes --quiet && apt-get install --yes --quiet --no-install-r
     libjpeg62-turbo-dev \
     zlib1g-dev \
     libwebp-dev \
+    gettext \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -29,5 +30,10 @@ COPY --chown=wagtail:wagtail pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project
 
 COPY --chown=wagtail:wagtail . .
+
+# Compile translation catalogues (*.mo is not committed). Uses msgfmt directly
+# because manage.py needs runtime settings that aren't available at build time.
+RUN find locale -name "*.po" -exec sh -c \
+    'for po; do msgfmt --check -o "${po%.po}.mo" "$po" || exit 1; done' _ {} +
 
 CMD exec gunicorn --bind :$PORT --workers 1 --threads 8 --timeout 0 kmstca.wsgi:application

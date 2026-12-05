@@ -1,0 +1,20 @@
+{% extends "error_base.html" %}
+
+{% block error_title %}Mēn Samitis{% endblock %}
+{% block error_code %}<i class="bx bx-user-id-card" aria-hidden="true"></i>{% endblock %}
+{% block error_heading %}Jugalas nēsti kis neudār se kam tfalits-samitei{% endblock %}
+{% block error_lede %}Esti Mēn Samitis ad tfalitms Kasnanīs. Jugalas nēsti Iswām neudār se kam flaknei tfalites, aukei ne stainti Iswe geldā.{% endblock %}
+
+{% block error_body %}
+    <p class="lost__note">Enbinants staita da <b>{{ request.user.get_username }}</b>{% if request.user.is_staff %}, uferwartus{% endif %}. Ibē tfalits auge esta, usbina ar etjē enbina kam tfalites samitei.</p>
+{% endblock %}
+
+{% block error_actions %}
+    <form method="post" action="{% url "citizenship:logout" %}">
+        {% csrf_token %}
+        <button type="submit" class="is-primary"><i class="bx bx-arrow-out-right-square-half" aria-hidden="true"></i>&ensp;Usbina a neude tfalites samiteis</button>
+    </form>
+    {% if cms_admin_url %}<a href="{{ cms_admin_url }}"><i class="bx bx-edit" aria-hidden="true"></i>&ensp;Saitames uferwartutis</a>{% endif %}
+    {% if gov_admin_url %}<a href="{{ gov_admin_url }}"><i class="bx bx-shield" aria-hidden="true"></i>&ensp;Kmstaimares uferwartutis</a>{% endif %}
+    <a href="/"><i class="bx bx-home" aria-hidden="true"></i>&ensp;kmst.ca</a>
+{% endblock %}

@@ -1,0 +1,184 @@
+/*
+ * Mēn Samitis sign-in.
+ * The card is an identity document: a flag-red band printed with guilloche
+ * (the interference linework of passports and banknotes) carrying the blossom
+ * seal. That band is the one loud element; everything else stays quiet.
+ */
+
+.template-sso {
+  --sso-field: #5c1414;     /* deepest flag red: the page */
+  --sso-band: #b52b2b;      /* flag red: the document band */
+  --sso-line: #f6d6d4;      /* blossom pink: guilloche and seal ring */
+  --sso-paper: #fffbfa;     /* the card */
+  --sso-ink: #2b2224;
+  --sso-quiet: #6f6163;
+  --sso-hair: #e9d6d2;
+  --sso-error: #a32121;
+  background: var(--sso-field);
+}
+body.template-sso.is-dark {
+  --sso-field: #2a0c0c;
+  --sso-band: #8f2020;
+  --sso-paper: #1e1718;
+  --sso-ink: #f4eaea;
+  --sso-quiet: #bfaeb0;
+  --sso-hair: #3d2c2e;
+  --sso-error: #f5a3a3;
+}
+
+.template-sso main { display: flex; }
+
+.sso {
+  position: relative; isolation: isolate; overflow: hidden;
+  flex: 1 0 auto; width: 100%;
+  display: flex; flex-direction: column; align-items: center;
+  padding: clamp(1.25rem, 4vw, 2.5rem) 1rem 2rem;
+}
+.sso__bloom {
+  position: absolute; z-index: -1; width: min(120vw, 900px); height: auto;
+  right: -22vw; bottom: -30%; color: #fff; opacity: .045; transform: rotate(-14deg);
+}
+
+.sso__back, .sso__back:visited {
+  align-self: flex-start; margin: 0 0 clamp(1.5rem, 5vh, 3rem);
+  color: var(--sso-line); font-size: .875rem; text-decoration: none;
+}
+.sso__back:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.sso__back .bx { vertical-align: -2px; }
+
+/* ── The document ───────────────────────────────────────────── */
+
+.sso__card {
+  width: 100%; max-width: 26rem;
+  background: var(--sso-paper); color: var(--sso-ink);
+  border-radius: 10px; overflow: hidden;  /* the site's card radius */
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 24px 48px -16px rgba(20, 0, 0, .55);
+}
+
+.sso__band {
+  position: relative; isolation: isolate;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  height: 10.5rem; padding-bottom: 1.1rem; background: var(--sso-band);
+}
+.sso__guilloche {
+  position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
+  fill: none; stroke: var(--sso-line); stroke-width: .5; opacity: .42;
+  /* Let the linework dissolve into the band rather than stop at an edge */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 34%, #000 58%, transparent 88%);
+  mask-image: linear-gradient(to bottom, transparent 6%, #000 34%, #000 58%, transparent 88%);
+}
+.sso__wordmark { text-shadow: 0 1px 2px rgba(60, 0, 0, .35); }
+.sso__seal {
+  /* The site's logo tile (header .mark .em), at seal size */
+  display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px;
+  background: #fff; color: var(--sso-band);
+  box-shadow: 0 0 0 5px var(--sso-band), 0 0 0 6px var(--sso-line);
+}
+.sso__seal svg { width: 40px; height: 39px; fill: currentColor; }
+.sso__wordmark {
+  margin: .85rem 0 0; padding: 0; color: #fff;
+  font-size: 1.375rem; line-height: 1.2; font-weight: 600; letter-spacing: .01em;
+}
+
+.sso__body { padding: 1.75rem 1.75rem 1.5rem; }
+.sso__title {
+  margin: 0 0 .5rem; padding: 0; color: var(--sso-ink);
+  font-size: 1.75rem; line-height: 1.2; font-weight: 600;
+}
+.sso__lede { margin: 0 0 1.5rem; padding: 0; color: var(--sso-quiet); font-size: 1rem; line-height: 1.5; }
+
+/* ── Fields ─────────────────────────────────────────────────── */
+
+.sso__field { margin: 0 0 1.1rem; }
+.sso__field label {
+  display: block; margin: 0 0 .35rem; padding: 0;
+  color: var(--sso-ink); font-size: .9375rem; font-weight: 600; line-height: 1.4;
+}
+.sso__optional { font-weight: 400; color: var(--sso-quiet); }
+
+.sso__field input {
+  display: block; width: 100%; min-height: 3rem; margin: 0;
+  /* Vanilla's field: filled, square, ruled underneath, as elsewhere on the site */
+  padding: .6rem .85rem; border: 0; border-bottom: 1.5px solid var(--vf-color-border-high-contrast);
+  border-radius: 0; background: var(--vf-color-background-inputs); color: var(--sso-ink); box-shadow: none;
+  font: inherit; font-size: 1.0625rem; line-height: 1.4;
+  transition: border-color .12s, box-shadow .12s;
+}
+.sso__field input:hover { background: var(--vf-color-background-hover, var(--vf-color-background-inputs)); }
+.sso__field input:focus { outline: 2px solid var(--sso-band); outline-offset: 0; border-bottom-color: var(--sso-band); }
+body.is-dark .sso__field input:focus { outline-color: #f5a3a3; border-bottom-color: #f5a3a3; }
+
+/* The citizen ID reads like the number printed on an identity card */
+.sso__field--id input {
+  font-size: 1.375rem; font-weight: 500; letter-spacing: .14em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.sso__field.is-error input { border-bottom-color: var(--sso-error); }
+.sso__error { margin: .35rem 0 0; padding: 0; color: var(--sso-error); font-size: .875rem; line-height: 1.4; }
+
+.sso__help { margin: .45rem 0 0; color: var(--sso-quiet); font-size: .8125rem; line-height: 1.45; }
+.sso__help ul { margin: 0; padding-left: 1.1rem; list-style: disc; }
+.sso__help li { margin: 0 0 .15rem; padding: 0; }
+
+/* ── Notes (errors, messages) ───────────────────────────────── */
+
+.sso__note {
+  margin: 0 0 1.25rem; padding: .7rem .9rem; border-left: 3px solid #3d4652;
+  font-size: .9375rem; line-height: 1.45;
+  background: rgba(61, 70, 82, .08); color: var(--sso-ink);
+}
+.sso__note p { margin: 0; padding: 0; }
+.sso__note--error { background: rgba(181, 43, 43, .09); border-left-color: var(--sso-error); color: var(--sso-error); }
+.sso__note--success { background: rgba(47, 122, 80, .1); border-left-color: #2f7a50; }
+body.is-dark .sso__note { background: rgba(255, 255, 255, .06); }
+body.is-dark .sso__note--error { background: rgba(245, 163, 163, .1); }
+
+/* ── Action ─────────────────────────────────────────────────── */
+
+.sso__submit {
+  display: block; width: 100%; min-height: 3.1rem; margin: 1.5rem 0 0;
+  border: 0; border-radius: 0; background: var(--sso-band); color: #fff;
+  font: inherit; font-size: 1.0625rem; font-weight: 600; cursor: pointer;
+  transition: background-color .12s;
+}
+.sso__submit:hover { background: #8f2020; }
+.sso__submit:focus-visible { outline: 3px solid var(--sso-band); outline-offset: 3px; }
+body.is-dark .sso__submit:hover { background: #a32626; }
+body.is-dark .sso__submit:focus-visible { outline-color: #f5a3a3; }
+
+.sso__foot {
+  padding: 1.1rem 1.75rem 1.3rem; border-top: 1px dashed var(--sso-hair);
+  color: var(--sso-quiet); font-size: .9375rem; line-height: 1.5;
+}
+.sso__foot { display: flex; flex-direction: column; gap: .5rem; }
+.template-sso .sso__foot p { margin: 0; padding: 0; font-size: inherit; line-height: inherit; }
+.sso__foot a, .sso__foot a:visited { color: var(--sso-band); font-weight: 600; }
+body.is-dark .sso__foot a, body.is-dark .sso__foot a:visited { color: #f5a3a3; }
+
+/* ── Issuer ─────────────────────────────────────────────────── */
+
+.sso__issuer {
+  display: flex; align-items: center; gap: .55rem;
+  margin: 1.75rem 0 0; padding: 0; color: var(--sso-line); font-size: .875rem; opacity: .85;
+}
+.sso__issuer svg { width: 24px; height: 12px; outline: 1px solid rgba(255, 255, 255, .35); }
+
+/* ── The one moment: the guilloche is printed onto the band ──── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .sso__guilloche path {
+    stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+    animation: sso-print 1.6s cubic-bezier(.3, .6, .2, 1) forwards;
+    animation-delay: calc(var(--i) * 40ms);
+  }
+  @keyframes sso-print { to { stroke-dashoffset: 0; } }
+}
+
+@media (max-width: 460px) {
+  .sso { padding-left: 0; padding-right: 0; }
+  .sso__back { margin-left: 1rem; }
+  .sso__card { border-radius: 0; box-shadow: none; }
+  .sso__body { padding: 1.5rem 1.25rem 1.25rem; }
+  .sso__foot { padding-left: 1.25rem; padding-right: 1.25rem; }
+}

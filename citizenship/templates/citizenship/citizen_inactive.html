@@ -1,0 +1,18 @@
+{% extends "error_base.html" %}
+
+{% block error_title %}Mēn Samitis{% endblock %}
+{% block error_code %}<i class="bx bx-lock" aria-hidden="true"></i>{% endblock %}
+{% block error_heading %}Your citizen record is not active{% endblock %}
+{% block error_lede %}Government services are only available while a citizen record is active. This record is currently marked <b>{{ citizen.get_status_display|lower }}</b>.{% endblock %}
+
+{% block error_body %}
+    <p class="lost__note">If you think this is a mistake, contact the government. Have your citizen ID ready.</p>
+{% endblock %}
+
+{% block error_actions %}
+    <form method="post" action="{% url "citizenship:logout" %}">
+        {% csrf_token %}
+        <button type="submit" class="is-primary"><i class="bx bx-arrow-out-right-square-half" aria-hidden="true"></i>&ensp;Sign out</button>
+    </form>
+    <a href="/"><i class="bx bx-home" aria-hidden="true"></i>&ensp;kmst.ca</a>
+{% endblock %}
