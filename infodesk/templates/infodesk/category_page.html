@@ -1,47 +1,51 @@
 {% extends "base.html" %}
 {% load wagtailcore_tags %}
 
-{% block breadcrumb %}{% endblock %}
-
-{% block nav_divider %}{% endblock %}
-
-{% block pre_content %}
-    <div class="hero-title hero-title--{{ page.colour }}">
-        <div class="hero-title__icon"><i class="bx {{ page.icon }}"></i></div>
-        <div class="hero-title__body">
-            <h2>{{ page.title }}</h2>
-            {{ page.tagline|safe }}
-        </div>
+{% block page_header %}
+    <div class="topic-hero a-{{ page.colour }}">
+        <svg class="bloom" viewBox="0 0 164 158" aria-hidden="true"><use href="#blossom" fill="currentColor"/></svg>
+        <div class="row"><div class="col-12">
+            {% include "includes/breadcrumbs.html" %}
+            <div class="head">
+                <div class="ic" aria-hidden="true"><i class="bx {{ page.icon }}"></i></div>
+                <div>
+                    <h1 class="p-heading--2">{{ page.title }}</h1>
+                    <div class="tagline">{{ page.tagline|richtext }}</div>
+                </div>
+            </div>
+        </div></div>
     </div>
-{% endblock pre_content %}
+{% endblock page_header %}
 
 {% block content %}
-    {{ pre_body|safe }}
-    {% regroup children by subcategory as subcategories %}
-    {% for subcategory in subcategories %}
-        <div class="index-category">
-            <h3 class="index-category__heading">
-                {{ subcategory.grouper|default_if_none:"Aljā" }}
-            </h3>
-            {% if subcategory.grouper.tagline %}
-                <div class="index-category__tagline">
-                    {{ subcategory.grouper.tagline|richtext }}
-                </div>
-            {% endif %}
-            <ul class="index-category__list">
-                {% for child in subcategory.list %}
-                    <li class="index-category__item">
-                        <i class="bx bx-arrow-right-circle index-category__icon"></i>
-                        <a class="index-category__link" href="{% pageurl child %}">
-                            <h3 class="index-category__title">{{ child.title }}</h3>
-                            {% if child.search_description %}
-                                <p class="index-category__description">{{ child.search_description }}</p>
-                            {% endif %}
+    {% if page.pre_body %}
+        <section class="p-section band">
+            <div class="row"><div class="col-8 content">{% for block in page.pre_body %}{% include_block block %}{% endfor %}</div></div>
+        </section>
+    {% endif %}
+    {% for group in groups %}
+        <section class="p-section band topic-group a-{{ page.colour }}{% if group.tinted %} is-tinted{% endif %}">
+            <div class="row"><div class="col-12">
+                <h2 class="p-heading--3">{{ group.subcategory|default_if_none:"Aljā" }}</h2>
+                {% if group.subcategory.tagline %}
+                    <div class="u-text-max-width">{{ group.subcategory.tagline|richtext }}</div>
+                {% endif %}
+            </div></div>
+            <div class="row">
+                {% for child in group.pages %}
+                    <div class="col-4 col-medium-3">
+                        <a class="p-card svc-link" href="{% pageurl child %}">
+                            <h3 class="p-heading--5">{{ child.title }}</h3>
+                            {% if child.search_description %}<p>{{ child.search_description }}</p>{% endif %}
                         </a>
-                    </li>
+                    </div>
                 {% endfor %}
-            </ul>
-        </div>
+            </div>
+        </section>
     {% endfor %}
-    {{ post_body|safe }}
+    {% if page.post_body %}
+        <section class="p-section band{% if post_body_tinted %} is-tinted{% endif %}">
+            <div class="row"><div class="col-8 content">{% for block in page.post_body %}{% include_block block %}{% endfor %}</div></div>
+        </section>
+    {% endif %}
 {% endblock content %}

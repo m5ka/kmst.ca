@@ -1,0 +1,32 @@
+{% load wagtailcore_tags %}
+{% with hl=value.heading|yesno:"h3,h2" %}
+<section class="p-section{% if background == "tint" %} is-tinted{% endif %}"{% if value.anchor %} id="{{ value.anchor }}"{% endif %}>
+    {% if value.heading or value.intro %}
+        <div class="row"><div class="col-12">
+            <div class="sec-head">
+                {% include "home/includes/section_heading.html" with heading=value.heading %}
+                {% if value.intro %}<p class="u-text-max-width">{{ value.intro }}</p>{% endif %}
+            </div>
+        </div></div>
+    {% endif %}
+    <div class="row">
+        {% for category in categories %}
+            <div class="col-4 col-medium-3">
+                <div class="p-card cat a-{{ category.colour }}">
+                    <div class="ic" aria-hidden="true"><i class="bx {{ category.icon }}"></i></div>
+                    <{{ hl }} class="p-heading--4"><a href="{% pageurl category %}">{{ category.title }}</a></{{ hl }}>
+                    {% if category.tagline %}<div class="tagline">{{ category.tagline|richtext }}</div>{% endif %}
+                    {% if category.top_services %}
+                        <ul class="p-list">
+                            {% for service in category.top_services %}
+                                <li class="p-list__item"><a href="{% pageurl service %}">{{ service.title }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                    <a class="all" href="{% pageurl category %}">{{ category.title }} ›</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endwith %}

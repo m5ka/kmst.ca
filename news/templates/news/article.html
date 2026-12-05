@@ -1,30 +1,44 @@
 {% extends "base.html" %}
 {% load wagtailcore_tags wagtailimages_tags oderian %}
 
-{% block pre_content %}
+{% block page_header %}
+    <div class="page-head">
+        <div class="row"><div class="col-8">
+            {% include "includes/breadcrumbs.html" %}
+            <h1 class="p-heading--2">{{ page.title }}</h1>
+            <p class="headline-meta">
+                <span class="p-status-label--negative">{{ page.get_category_display }}</span>
+                <span>{{ page.first_published_at|oderian_dateago }}{% if page.last_published_at > page.first_published_at %}, wandints stalā {{ page.last_published_at|oderian_dateago }}{% endif %}</span>
+            </p>
+            {% if page.search_description %}<p class="lede">{{ page.search_description }}</p>{% endif %}
+        </div></div>
+    </div>
     {% if page.image %}
-        {% image page.image fill-1920x450 as hero_image %}
-        <div class="hero-image" style="background-image:url('{{ hero_image.url }}');"></div>
+        {% image page.image fill-1920x540 class="hero-image" alt="" %}
     {% endif %}
 {% endblock %}
 
 {% block content %}
-    <div class="main-and-aside">
-        <article class="content">
-            <div class="headline">
-                <h2 class="headline__title">{{ page.title }}</h2>
-                <p class="headline__metadata">
-                    <span class="headline__category">{{ page.get_category_display }}</span>
-                    {{ page.first_published_at|oderian_dateago }}{% if page.last_published_at > page.first_published_at %},
-                    wandints stalā {{ page.last_published_at|oderian_dateago }}{% endif %}
-                </p>
-            </div>
-            {% for block in page.body %}
-                {% include_block block %}
-            {% endfor %}
-        </article>
-        <aside>
-            <h3>Lese auge</h3>
-        </aside>
-    </div>
+    <section class="p-section band">
+        <div class="row">
+            <article class="col-8 content">
+                {% for block in page.body %}
+                    {% include_block block %}
+                {% endfor %}
+            </article>
+            {% if related_articles %}
+                <aside class="col-4">
+                    <h2 class="p-heading--4 sec-h"><svg viewBox="0 0 100 95" aria-hidden="true"><use href="#star"/></svg>Lese auge</h2>
+                    <ul class="p-list--divided nlist">
+                        {% for article in related_articles %}
+                            <li class="p-list__item">
+                                <p class="n-meta">{{ article.get_category_display }} · {{ article.first_published_at|oderian_dateago }}</p>
+                                <h3><a href="{% pageurl article %}">{{ article.title }}</a></h3>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </aside>
+            {% endif %}
+        </div>
+    </section>
 {% endblock content %}

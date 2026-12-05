@@ -1,4 +1,5 @@
 from functools import lru_cache
+from itertools import groupby
 
 from django.db.models import CASCADE, SET_NULL, BooleanField, CharField, ForeignKey
 from modelcluster.models import ParentalKey
@@ -83,12 +84,14 @@ class ContentPage(Page):
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
         if self.act_as_index:
-            context["children"] = ContentPage.objects.order_by("title").child_of(self)
+            context["children"] = (
+                ContentPage.objects.live().order_by("title").child_of(self)
+            )
         return context
 
 
 class CategoryPage(Page):
-    colour = CharField(max_length=16, choices=Colour.choices, default=Colour.PRIMARY)
+    colour = CharField(max_length=16, choices=Colour.choices, default=Colour.RED)
     icon = CharField(max_length=32, verbose_name="BoxIcon class")
     tagline = RichTextField(features=["bold", "italic"])
     pre_body = StreamField(KmstcaBlocks(), verbose_name="Pre-index body", blank=True)
@@ -114,9 +117,26 @@ class CategoryPage(Page):
     search_fields = Page.search_fields + [SearchField("tagline")]
 
     def get_context(self, request, *args, **kwargs):
+        children = (
+            ContentPage.objects.live()
+            .select_related("subcategory")
+            .order_by("subcategory__sort_order", "title")
+            .child_of(self)
+        )
+        # Bands alternate plain/tint so neighbours never share a background
+        tinted = False
+        groups = []
+        for index, (subcategory, pages) in enumerate(
+            groupby(children, key=lambda child: child.subcategory)
+        ):
+            tinted = bool(self.pre_body) != (index % 2 == 1)
+            groups.append(
+                {"subcategory": subcategory, "pages": list(pages), "tinted": tinted}
+            )
+        if not groups:
+            tinted = False  # the pre-body band, if any, is plain
         return {
             **super().get_context(request, *args, **kwargs),
-            "children": ContentPage.objects.select_related("subcategory")
-            .order_by("subcategory__sort_order", "title")
-            .child_of(self),
+            "groups": groups,
+            "post_body_tinted": not tinted if (groups or self.pre_body) else False,
         }

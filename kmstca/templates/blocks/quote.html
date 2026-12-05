@@ -1,8 +1,6 @@
-<figure class="quote">
-    <blockquote>{{ value.text }}</blockquote>
-    <figcaption>
-        — {{ value.quotee }}{% if value.quotee_qualifier %},
-            <span class="qualifier">{{ value.quotee_qualifier }}</span>
-        {% endif %}
-    </figcaption>
-</figure>
+<blockquote class="p-pull-quote">
+    <div class="p-pull-quote__quote">{{ value.text }}</div>
+    <cite class="p-pull-quote__citation">
+        {{ value.quotee }}{% if value.quotee_qualifier %}, {{ value.quotee_qualifier }}{% endif %}{% if value.context %}, <i>{{ value.context }}</i>{% endif %}{% if value.date %} ({{ value.date }}){% endif %}
+    </cite>
+</blockquote>

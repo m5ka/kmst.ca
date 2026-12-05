@@ -1,0 +1,55 @@
+<svg class="scene" viewBox="0 0 480 270" role="img" aria-label="Daufram kasnannās tfaleis: demrā, brattēn kasnanīs a maunts wegnikā">
+  <defs>
+    <g id="btree"><rect x="-2.5" y="6" width="5" height="20" fill="#3b2a2a"/><circle r="13" fill="#f6d6d4"/><circle r="9" cx="7" cy="-6" fill="#fff"/><circle r="7" cx="-8" cy="-3" fill="#f2bfbc"/><g fill="#b52b2b"><circle r="1.6" cx="-3" cy="2"/><circle r="1.6" cx="6" cy="-7"/><circle r="1.6" cx="-9" cy="-4"/></g></g>
+    <g id="turb"><rect x="-1.5" y="0" width="3" height="96" fill="#fff"/><g class="blade"><path d="M0 0 L-3 -36 L3 -36z M0 0 L32 15 L29 20z M0 0 L-29 20 L-32 15z" fill="#fff"/></g><circle r="3" fill="#f6d6d4"/></g>
+    <!-- the tram line fades in and out at the scene's edges instead of popping -->
+    <linearGradient id="tram-fade-grad" gradientUnits="userSpaceOnUse" x1="-20" y1="0" x2="500" y2="0">
+      <stop offset=".04" stop-color="#fff" stop-opacity="0"/><stop offset=".15" stop-color="#fff"/>
+      <stop offset=".85" stop-color="#fff"/><stop offset=".96" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- only the stretch of overhead wire the pantograph is touching shows, fading out either side -->
+    <linearGradient id="tram-wire-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#181a1b" stop-opacity="0"/><stop offset=".5" stop-color="#181a1b" stop-opacity=".55"/><stop offset="1" stop-color="#181a1b" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="tram-fade" maskUnits="userSpaceOnUse" x="-160" y="0" width="800" height="280"><rect x="-160" y="0" width="800" height="280" fill="url(#tram-fade-grad)"/></mask>
+  </defs>
+  <circle cx="318" cy="52" r="50" fill="#fff" opacity=".14"/><circle cx="318" cy="52" r="36" fill="#f9e7c8"/>
+  <use href="#turb" x="36" y="174"/><use href="#turb" x="80" y="188"/>
+  <!-- tower -->
+  <rect x="136" y="96" width="46" height="174" fill="#fff"/><rect x="159" y="96" width="23" height="174" fill="#f1e4e2"/>
+  <rect x="136" y="88" width="46" height="9" fill="#181a1b"/>
+  <g fill="#181a1b"><rect x="143" y="108" width="9" height="9"/><rect x="166" y="108" width="9" height="9"/><rect x="143" y="126" width="9" height="9"/><rect x="166" y="126" width="9" height="9"/><rect x="143" y="144" width="9" height="9"/><rect x="166" y="144" width="9" height="9"/><rect x="143" y="162" width="9" height="9"/><rect x="166" y="162" width="9" height="9"/><rect x="143" y="180" width="9" height="9"/><rect x="166" y="180" width="9" height="9"/><rect x="143" y="198" width="9" height="9"/><rect x="166" y="198" width="9" height="9"/></g>
+  <!-- civic hall with flag -->
+  <rect x="192" y="154" width="100" height="116" fill="#fbf3f1"/><rect x="242" y="154" width="50" height="116" fill="#eedcd9"/>
+  <path d="M184 156 l58 -34 l58 34z" fill="#fff"/><path d="M242 122 l58 34 h-58z" fill="#e6d2cf"/>
+  <g fill="#181a1b"><rect x="202" y="170" width="10" height="46"/><rect x="220" y="170" width="10" height="46"/><rect x="254" y="170" width="10" height="46"/><rect x="272" y="170" width="10" height="46"/></g>
+  <rect x="232" y="226" width="20" height="44" rx="10" fill="#181a1b"/>
+  <rect x="240.5" y="38" width="3" height="86" fill="#fff"/><circle cx="242" cy="37" r="3" fill="#f9e7c8"/>
+  <g class="flagwave"><svg x="243.5" y="40" width="64" height="32" viewBox="0 0 800 400"><use href="#flag"/></svg><rect x="243.5" y="40" width="64" height="32" fill="none" stroke="#fff" stroke-width="1.5"/></g>
+  <!-- glass block -->
+  <rect x="302" y="118" width="44" height="152" fill="#181a1b"/><rect x="324" y="118" width="22" height="152" fill="#2b2d2f"/>
+  <g fill="#f6d6d4" opacity=".85"><rect x="308" y="128" width="32" height="4"/><rect x="308" y="142" width="32" height="4"/><rect x="308" y="156" width="32" height="4"/><rect x="308" y="170" width="32" height="4"/><rect x="308" y="184" width="32" height="4"/><rect x="308" y="198" width="32" height="4"/><rect x="308" y="212" width="32" height="4"/></g>
+  <rect x="302" y="110" width="44" height="9" fill="#fff"/>
+  <!-- low block -->
+  <rect x="354" y="186" width="58" height="84" fill="#fff"/><rect x="383" y="186" width="29" height="84" fill="#f1e4e2"/>
+  <g fill="#b52b2b"><rect x="361" y="198" width="13" height="11" rx="2"/><rect x="389" y="198" width="13" height="11" rx="2"/><rect x="361" y="218" width="13" height="11" rx="2"/><rect x="389" y="218" width="13" height="11" rx="2"/></g>
+  <path d="M350 240h66v7h-66z" fill="#181a1b"/>
+  <rect x="-20" y="267" width="520" height="5" rx="2.5" fill="#fff" opacity=".35"/>
+  <use href="#btree" x="110" y="244"/><use href="#btree" x="430" y="244"/><use href="#btree" x="460" y="248"/><use href="#btree" x="14" y="248"/>
+  <g fill="#fff"><ellipse class="petal" cx="200" cy="60" rx="3" ry="2"/><ellipse class="petal" cx="380" cy="80" rx="3" ry="2" style="animation-delay:3s"/><ellipse class="petal" cx="120" cy="40" rx="3" ry="2" style="animation-delay:6s"/></g>
+  <!-- tram stop by the civic hall -->
+  <g class="tram-stop"><rect x="296" y="222" width="2" height="45" fill="#fff"/><rect x="290" y="210" width="14" height="14" rx="3" fill="#fff"/><path d="M293 213.5h8v2.2h-2.9v5.8h-2.2v-5.8h-2.9z" fill="#b52b2b"/></g>
+  <g mask="url(#tram-fade)">
+    <g class="tram">
+      <rect class="tram-wire" x="-38" y="231.4" width="180" height="1.2" fill="url(#tram-wire-grad)"/>
+      <path d="M40 246 l8 -14 h8" stroke="#181a1b" stroke-width="2" fill="none"/>
+      <circle class="tram-spark" cx="52" cy="232" r="3.2" fill="#f9e7c8"/>
+      <g class="tram-body">
+        <rect x="0" y="246" width="100" height="22" rx="7" fill="#fff"/>
+        <rect x="0" y="262" width="100" height="4" fill="#b52b2b"/>
+        <g fill="#181a1b"><rect x="8" y="251" width="14" height="8" rx="2"/><rect x="28" y="251" width="14" height="8" rx="2"/><rect x="48" y="251" width="14" height="8" rx="2"/><rect x="70" y="251" width="22" height="8" rx="2"/></g>
+        <g class="tram-lit" fill="#f9e7c8"><rect x="8" y="251" width="14" height="8" rx="2"/><rect x="28" y="251" width="14" height="8" rx="2"/><rect x="48" y="251" width="14" height="8" rx="2"/><rect x="70" y="251" width="22" height="8" rx="2"/></g>
+      </g>
+    </g>
+  </g>
+</svg>

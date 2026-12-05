@@ -1,0 +1,45 @@
+{% load wagtailcore_tags wagtailimages_tags oderian %}
+{% with hl=value.heading|yesno:"h3,h2" %}
+{% if featured %}
+<section class="p-section{% if background == "tint" %} is-tinted{% endif %}" id="{{ value.anchor|default:"news" }}">
+    <div class="row"><div class="col-12"><div class="sec-head">
+        {% include "home/includes/section_heading.html" with heading=value.heading %}
+        {% if news_categories|length > 1 %}
+            <div class="p-tabs">
+                <div class="p-tabs__list" role="tablist" aria-label="{{ value.heading }}" data-news-tabs="nlist-{{ block.id|default:"news" }}">
+                    <div class="p-tabs__item"><button class="p-tabs__link" role="tab" aria-selected="true" data-f="all">Alnā</button></div>
+                    {% for category, label in news_categories %}
+                        <div class="p-tabs__item"><button class="p-tabs__link" role="tab" aria-selected="false" data-f="{{ category }}">{{ label }}</button></div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div></div></div>
+    <div class="row">
+        <div class="col-5 col-medium-6">
+            <article class="p-card feat">
+                {% if featured.image %}
+                    {% image featured.image fill-800x400 class="art" alt="" %}
+                {% else %}
+                    {% include "news/includes/article_art.html" %}
+                {% endif %}
+                <p class="n-meta">{{ featured.get_category_display }} · {{ featured.first_published_at|oderian_dateago }}</p>
+                <{{ hl }} class="p-heading--3"><a href="{% pageurl featured %}">{{ featured.title }}</a></{{ hl }}>
+                {% if featured.search_description %}<p>{{ featured.search_description }}</p>{% endif %}
+            </article>
+        </div>
+        <div class="col-7 col-medium-6">
+            <ul class="p-list--divided nlist" id="nlist-{{ block.id|default:"news" }}">
+                {% for article in articles %}
+                    <li class="p-list__item" data-c="{{ article.category }}">
+                        <p class="n-meta">{{ article.get_category_display }} · {{ article.first_published_at|oderian_dateago }}</p>
+                        <{{ hl }}><a href="{% pageurl article %}">{{ article.title }}</a></{{ hl }}>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% if article_index %}<p><a href="{% pageurl article_index %}">{{ article_index.title }} ›</a></p>{% endif %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endwith %}

@@ -1,0 +1,7 @@
+{% load wagtailcore_tags wagtailimages_tags oderian %}
+<a class="p-card art-card" href="{% pageurl article %}">
+    {% if article.image %}{% image article.image fill-640x320 alt="" %}{% endif %}
+    <p class="n-meta">{{ article.get_category_display }} · {{ article.first_published_at|oderian_dateago }}</p>
+    <h3 class="p-heading--4">{{ article.title }}</h3>
+    {% if article.search_description %}<p class="excerpt">{{ article.search_description }}</p>{% endif %}
+</a>

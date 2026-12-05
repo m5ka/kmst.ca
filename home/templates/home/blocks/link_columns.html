@@ -1,0 +1,12 @@
+<section class="p-section agencies{% if background == "tint" %} is-tinted{% endif %}"{% if value.anchor %} id="{{ value.anchor }}"{% endif %}>
+    <div class="row">
+        {% if value.heading %}<div class="col-12"><div class="sec-head">{% include "home/includes/section_heading.html" with heading=value.heading size="p-heading--3" %}</div></div>{% endif %}
+        {% for column in value.columns %}
+            <div class="col-4 {% if forloop.last and forloop.counter == 3 %}col-medium-6{% else %}col-medium-3{% endif %}">
+                <ul class="p-list--divided">
+                    {% for link in column %}{% if link.href %}<li class="p-list__item"><a href="{{ link.href }}">{{ link.text }}</a></li>{% endif %}{% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    </div>
+</section>

@@ -1,55 +1,54 @@
 {% extends "base.html" %}
-{% load wagtailcore_tags wagtailimages_tags oderian %}
+{% load wagtailcore_tags %}
 
 {% block nav_search %}{% endblock %}
 
-{% block nav_divider %}{% endblock %}
-
-{% block breadcrumb %}{% endblock %}
-
-{% block pre_content %}
-    <div class="hero-search">
-        <h2 class="hero-search__heading">{{ page.heading }}</h2>
-        <form action="{% url "search" %}" method="get" class="hero-search__form">
-            <label for="id_query" class="hero-search__label">Sagi</label>
-            <div class="hero-search__control">
-                <input type="text" id="id_query" name="iskatis" class="hero-search__input">
-                <button type="submit" aria-label="Sagi" class="hero-search__button">
-                    <i class="bx bx-search"></i>
-                </button>
+{% block page_header %}
+    {% with first=page.bands.0 %}
+    <section class="hero{% if first.1 == "tint" %} to-tint{% endif %}">
+        <svg class="bloom" viewBox="0 0 164 158" aria-hidden="true"><use href="#blossom" fill="currentColor"/></svg>
+        <svg class="sky-star" style="width:44px;height:42px;left:46%;top:14%" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="sky-star" style="width:22px;height:21px;left:52%;top:30%" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="sky-star" style="width:18px;height:17px;left:60%;top:22%" aria-hidden="true"><use href="#star"/></svg>
+        <div class="row">
+            <div class="col-7">
+                {% if page.kicker_text %}
+                    <p class="kicker">
+                        {% if page.kicker_label %}<b><svg class="ico" viewBox="0 0 100 95" aria-hidden="true"><use href="#star"/></svg>{{ page.kicker_label }}</b>{% endif %}
+                        {% if page.kicker_page %}<a href="{% pageurl page.kicker_page %}">{{ page.kicker_text }}</a>{% else %}{{ page.kicker_text }}{% endif %}
+                    </p>
+                {% endif %}
+                <h1 class="p-heading--1">{{ page.heading }}</h1>
+                {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+                <form class="p-search-box" action="{% url "search" %}" method="get" role="search">
+                    <label class="u-off-screen" for="id_query">Sagi</label>
+                    <input type="search" id="id_query" class="p-search-box__input" name="iskatis" autocomplete="off" required{% if page.search_placeholder %} placeholder="{{ page.search_placeholder }}"{% endif %}>
+                    <button type="reset" class="p-search-box__reset"><i class="p-icon--close">Uddā</i></button>
+                    <button type="submit" class="p-search-box__button"><i class="p-icon--search">Sagi</i></button>
+                </form>
+                {% if page.popular_searches %}
+                    <div class="pop">
+                        <span>Frēkis:</span>
+                        {% for search in page.popular_searches %}
+                            <a href="{% url "search" %}?iskatis={{ search.value|urlencode }}">{{ search.value }}</a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="pop"></div>
+                {% endif %}
             </div>
-        </form>
-    </div>
-    <hr>
-{% endblock pre_content %}
+            <div class="col-5">
+                {% include "home/includes/scene.html" %}
+            </div>
+        </div>
+        <svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+            <path class="w1" d="M0 22 C260 0 520 40 820 20 S1260 4 1440 16 V64 H0z"/>
+            <path class="w2" d="M0 40 C320 22 660 58 1000 38 S1340 28 1440 34 V72 H0z"/>
+        </svg>
+    </section>
+    {% endwith %}
+{% endblock page_header %}
 
 {% block content %}
-    <div class="cards">
-        {% for child in children %}
-            <a href="{% pageurl child %}" class="card">
-                <i class="bx {{ child.icon }} card__icon"></i>
-                <div class="card__body">
-                    <h3 class="card__title">{{ child.title }}</h3>
-                    {{ child.tagline|safe }}
-                </div>
-            </a>
-        {% endfor %}
-    </div>
-
-    <h2 class="heading">Neujases weittī</h2>
-    <div class="article-stack">
-        {% for article in articles %}
-            <a href="{% pageurl article %}" class="article-stack-item">
-                {% image article.image fill-500x250 class="article-stack-item__image" %}
-                <h3 class="article-stack-item__headline">{{ article.title }}</h3>
-                {% if article.search_description %}
-                    <p class="article-stack-item__excerpt">{{ article.search_description }}</p>
-                {% endif %}
-                <p class="article-stack-item__metadata">
-                    <span class="article-stack-item__category">{{ article.get_category_display }}</span>
-                    <span class="article-stack-item__time">{{ article.first_published_at|oderian_dateago }}</span>
-                </p>
-            </a>
-        {% endfor %}
-    </div>
+    {% for block, background in page.bands %}{% include_block block with background=background %}{% endfor %}
 {% endblock %}

@@ -1,0 +1,17 @@
+{% load wagtailcore_tags %}
+<nav class="p-breadcrumbs" aria-label="Wartistigā">
+    <ol class="p-breadcrumbs__items">
+        {% for ancestor in page.get_ancestors %}
+            {% if ancestor.depth > 1 %}
+                <li class="p-breadcrumbs__item">
+                    {% if ancestor.depth == 2 %}
+                        <a href="{% pageurl ancestor %}" aria-label="{{ ancestor.title }}"><i class="bx bx-home" aria-hidden="true"></i></a>
+                    {% else %}
+                        <a href="{% pageurl ancestor %}">{{ ancestor.title }}</a>
+                    {% endif %}
+                </li>
+            {% endif %}
+        {% endfor %}
+        <li class="p-breadcrumbs__item" aria-current="page">{{ page.title }}</li>
+    </ol>
+</nav>

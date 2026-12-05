@@ -1,0 +1,60 @@
+{% with hl=value.heading|yesno:"h3,h2" %}
+<section class="p-section{% if background == "tint" %} is-tinted{% endif %}"{% if value.anchor %} id="{{ value.anchor }}"{% endif %}>
+    <div class="row">
+        <div class="{% if value.contact.title %}col-8 col-medium-6{% else %}col-12{% endif %}">
+            {% if value.heading or value.intro %}<div class="sec-head">
+                {% include "home/includes/section_heading.html" with heading=value.heading %}
+                {% if value.intro %}<p>{{ value.intro }}</p>{% endif %}
+            </div>{% endif %}
+            <aside class="p-accordion faq">
+                <ul class="p-accordion__list">
+                    {% for item in value.questions %}
+                        <li class="p-accordion__group">
+                            <div role="heading" aria-level="{{ hl|slice:"1:" }}" class="p-accordion__heading">
+                                <button type="button" class="p-accordion__tab" id="tab-{{ block.id }}-{{ forloop.counter }}" aria-controls="panel-{{ block.id }}-{{ forloop.counter }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">{{ item.question }}</button>
+                            </div>
+                            <section class="p-accordion__panel" id="panel-{{ block.id }}-{{ forloop.counter }}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}" aria-labelledby="tab-{{ block.id }}-{{ forloop.counter }}">
+                                {{ item.answer }}
+                                {% if item.links %}
+                                    <ul class="p-list">
+                                        {% for link in item.links %}{% if link.href %}<li class="p-list__item"><a href="{{ link.href }}">{{ link.text }}</a></li>{% endif %}{% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </section>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </aside>
+        </div>
+        {% if value.contact.title %}
+            <div class="col-4 col-medium-6">
+                <aside class="contact">
+                    <svg class="contact__bloom" viewBox="0 0 164 158" aria-hidden="true"><use href="#blossom" fill="currentColor"/></svg>
+                    <{{ hl }} class="contact__title">{{ value.contact.title }}</{{ hl }}>
+                    {% if value.contact.number %}
+                        <a class="contact__call" href="tel:{{ value.contact.tel }}">
+                            <span class="contact__icon" aria-hidden="true"><i class="bx bx-phone"></i></span>
+                            <span>
+                                {% if value.contact.label %}<span class="contact__label">{{ value.contact.label }}</span>{% endif %}
+                                <span class="contact__number">{{ value.contact.number }}</span>
+                            </span>
+                        </a>
+                    {% elif value.contact.label %}
+                        <p class="contact__hours">{{ value.contact.label }}</p>
+                    {% endif %}
+                    {% if value.contact.hours %}
+                        <p class="contact__hours"><i class="bx bx-clock" aria-hidden="true"></i>{{ value.contact.hours }}</p>
+                    {% endif %}
+                    {% if value.contact.links %}
+                        <ul class="contact__links">
+                            {% for link in value.contact.links %}{% if link.href %}
+                                <li><a href="{{ link.href }}">{{ link.text }}<i class="bx bx-chevron-right" aria-hidden="true"></i></a></li>
+                            {% endif %}{% endfor %}
+                        </ul>
+                    {% endif %}
+                </aside>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endwith %}

@@ -1,31 +1,44 @@
 {% extends "base.html" %}
 {% load wagtailcore_tags %}
 
+{% block page_header %}
+    <div class="page-head">
+        <div class="row"><div class="col-8">
+            {% include "includes/breadcrumbs.html" %}
+            <h1 class="p-heading--2">{{ page.title }}</h1>
+            {% if page.search_description %}<p class="lede">{{ page.search_description }}</p>{% endif %}
+        </div></div>
+    </div>
+{% endblock page_header %}
+
 {% block content %}
-    <h2 class="page-title">{{ page.title }}</h2>
-    <article class="content">
-        {% for block in page.body %}
-            {% include_block block %}
-        {% endfor %}
-    </article>
-    {% if page.act_as_index %}
-        {% regroup children by first_letter as child_groups %}
-        <div class="index-nav">
-            <ul class="index-nav__shortcuts">
-                {% for child_group in child_groups %}
-                    <li><a href="#{{ child_group.grouper }}" class="index-nav__shortcut">{{ child_group.grouper }}</a></li>
-                {% endfor %}
-            </ul>
-            {% for child_group in child_groups %}
-                <h3 class="heading index-nav__heading" id="{{ child_group.grouper }}">{{ child_group.grouper }}</h3>
-                <ul class="index-nav__group">
-                    {% for child in child_group.list %}
-                        <li class="index-nav__item">
-                            <a href="{% pageurl child %}" class="index-nav__link">{{ child.title }}</a>
-                        </li>
+    <section class="p-section band">
+        <div class="row"><div class="col-8">
+            {% if page.body %}
+                <article class="content">
+                    {% for block in page.body %}
+                        {% include_block block %}
                     {% endfor %}
-                </ul>
-            {% endfor %}
-        </div>
-    {% endif %}
+                </article>
+            {% endif %}
+            {% if page.act_as_index %}
+                {% regroup children by first_letter as child_groups %}
+                <nav class="index-nav">
+                    <ul class="az p-inline-list">
+                        {% for child_group in child_groups %}
+                            <li class="p-inline-list__item"><a href="#{{ child_group.grouper }}">{{ child_group.grouper }}</a></li>
+                        {% endfor %}
+                    </ul>
+                    {% for child_group in child_groups %}
+                        <h2 class="p-heading--3 sec-h" id="{{ child_group.grouper }}"><svg viewBox="0 0 100 95" aria-hidden="true"><use href="#star"/></svg>{{ child_group.grouper }}</h2>
+                        <ul class="p-list--divided">
+                            {% for child in child_group.list %}
+                                <li class="p-list__item"><a href="{% pageurl child %}">{{ child.title }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% endfor %}
+                </nav>
+            {% endif %}
+        </div></div>
+    </section>
 {% endblock content %}

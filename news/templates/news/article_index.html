@@ -2,20 +2,43 @@
 {% load wagtailcore_tags wagtailimages_tags oderian %}
 
 {% block content %}
-    <h2 class="page-title">Weittī</h2>
-    <div class="article-stack">
-        {% for article in articles %}
-            <a href="{% pageurl article %}" class="article-stack-item">
-                {% image article.image fill-500x250 class="article-stack-item__image" %}
-                <h3 class="article-stack-item__headline">{{ article.title }}</h3>
-                {% if article.search_description %}
-                    <p class="article-stack-item__excerpt">{{ article.search_description }}</p>
-                {% endif %}
-                <p class="article-stack-item__metadata">
-                    <span class="article-stack-item__category">{{ article.get_category_display }}</span>
-                    <span class="article-stack-item__time">{{ article.first_published_at|oderian_dateago }}</span>
-                </p>
-            </a>
-        {% endfor %}
-    </div>
+    {% if articles %}
+        {% with featured=articles.0 %}
+        <section class="p-section band">
+            <div class="row">
+                <div class="col-7 col-medium-6">
+                    <article class="p-card feat">
+                        {% if featured.image %}
+                            {% image featured.image fill-800x400 class="art" alt="" %}
+                        {% else %}
+                            {% include "news/includes/article_art.html" %}
+                        {% endif %}
+                        <p class="n-meta">{{ featured.get_category_display }} · {{ featured.first_published_at|oderian_dateago }}</p>
+                        <h2 class="p-heading--3"><a href="{% pageurl featured %}">{{ featured.title }}</a></h2>
+                        {% if featured.search_description %}<p>{{ featured.search_description }}</p>{% endif %}
+                    </article>
+                </div>
+                <div class="col-5 col-medium-6">
+                    <ul class="p-list--divided nlist">
+                        {% for article in articles|slice:"1:5" %}
+                            <li class="p-list__item">
+                                <p class="n-meta">{{ article.get_category_display }} · {{ article.first_published_at|oderian_dateago }}</p>
+                                <h3><a href="{% pageurl article %}">{{ article.title }}</a></h3>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </section>
+        {% endwith %}
+        {% if articles|length > 5 %}
+            <section class="p-section is-tinted band">
+                <div class="row">
+                    {% for article in articles|slice:"5:" %}
+                        <div class="col-4 col-medium-3">{% include "news/includes/article_card.html" %}</div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    {% endif %}
 {% endblock content %}

@@ -1,0 +1,18 @@
+{% with hl=value.heading|yesno:"h3,h2" %}
+<section class="p-section{% if background == "tint" %} is-tinted{% endif %}"{% if value.anchor %} id="{{ value.anchor }}"{% endif %}>
+    {% if value.heading %}
+        <div class="row"><div class="col-12"><div class="sec-head">{% include "home/includes/section_heading.html" with heading=value.heading size="p-heading--3" %}</div></div></div>
+    {% endif %}
+    <div class="row">
+        {% for task in value.tasks %}
+            <div class="col-3 col-medium-3">
+                <a class="p-card qa" href="{{ task.link.href|default:"#" }}">
+                    <span class="p-status-label--{{ task.status }}">{{ task.status_label }}</span>
+                    <{{ hl }} class="p-heading--5">{{ task.title }}</{{ hl }}>
+                    {% if task.meta %}<p class="meta">{{ task.meta }}</p>{% endif %}
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endwith %}

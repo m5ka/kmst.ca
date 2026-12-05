@@ -1,0 +1,16 @@
+<section class="p-section{% if background == "tint" %} is-tinted{% endif %}"{% if value.anchor %} id="{{ value.anchor }}"{% endif %}>
+    <div class="row"><div class="col-12">
+        {% if value.heading or value.intro %}<div class="sec-head">
+            {% include "home/includes/section_heading.html" with heading=value.heading %}
+            {% if value.intro %}<p class="u-text-max-width">{{ value.intro }}</p>{% endif %}
+        </div>{% endif %}
+        <div class="life">
+            {% for event in value.events %}
+                <a href="{{ event.link.href|default:"#" }}">
+                    <span class="li" aria-hidden="true"><i class="bx {{ event.icon }}"></i></span>
+                    <span><b>{{ event.title }}</b>{% if event.meta %}<small>{{ event.meta }}</small>{% endif %}</span>
+                </a>
+            {% endfor %}
+        </div>
+    </div></div>
+</section>

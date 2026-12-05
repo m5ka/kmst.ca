@@ -59,6 +59,15 @@ class Article(Page):
     parent_page_types = ["news.ArticleIndex"]
     subpage_types = []
 
+    def get_context(self, request, *args, **kwargs):
+        return {
+            **super().get_context(request, *args, **kwargs),
+            "related_articles": Article.objects.live()
+            .exclude(pk=self.pk)
+            .exclude(category=NewsCategory.OPINION)
+            .order_by("-first_published_at")[:4],
+        }
+
 
 class ArticleIndex(Page):
     subpage_types = ["news.Article"]
@@ -67,5 +76,7 @@ class ArticleIndex(Page):
     def get_context(self, request, *args, **kwargs):
         return {
             **super().get_context(request, *args, **kwargs),
-            "articles": Article.objects.order_by("-first_published_at")[:9],
+            "articles": Article.objects.live()
+            .select_related("image")
+            .order_by("-first_published_at")[:13],
         }

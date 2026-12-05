@@ -1,11 +1,44 @@
 {% extends "base.html" %}
+{% load wagtailcore_tags %}
 
-{% block title %}Page not found{% endblock %}
+{% block title %}Ēnu anites laubes{% endblock %}
 
 {% block body_class %}template-404{% endblock %}
 
-{% block content %}
-<h1>Page not found</h1>
-
-<h2>Sorry, this page could not be found.</h2>
+{% block page_header %}
+    {% wagtail_site as current_site %}
+    <section class="hero lost">
+        <svg class="bloom" viewBox="0 0 164 158" aria-hidden="true"><use href="#blossom" fill="currentColor"/></svg>
+        <svg class="sky-star" style="width:44px;height:42px;left:12%;top:18%" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="sky-star" style="width:22px;height:21px;left:20%;top:38%" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="sky-star" style="width:18px;height:17px;left:82%;top:58%" aria-hidden="true"><use href="#star"/></svg>
+        <span class="lost__petal" style="left:44%;top:12%" aria-hidden="true"></span>
+        <span class="lost__petal" style="left:58%;top:6%;animation-delay:3s" aria-hidden="true"></span>
+        <span class="lost__petal" style="left:51%;top:20%;animation-delay:6s" aria-hidden="true"></span>
+        <div class="row"><div class="col-12">
+            <div class="lost__inner">
+                <p class="lost__code" aria-hidden="true">4<span class="lost__zero">0</span>4</p>
+                <h1 class="p-heading--2">Ēnu anites laubes</h1>
+                <p class="lede">Bānimi, ne anjants stai ki laubam.</p>
+                <form class="p-search-box" action="{% url "search" %}" method="get" role="search">
+                    <label class="u-off-screen" for="id_query">Sagi</label>
+                    <input type="search" id="id_query" class="p-search-box__input" name="iskatis" autocomplete="off" required>
+                    <button type="reset" class="p-search-box__reset"><i class="p-icon--close">Uddā</i></button>
+                    <button type="submit" class="p-search-box__button"><i class="p-icon--search">Sagi</i></button>
+                </form>
+                <nav class="pop" aria-label="kmst.ca">
+                    <a href="{% if current_site %}{% pageurl current_site.root_page %}{% else %}/{% endif %}"><i class="bx bx-home" aria-hidden="true"></i>&ensp;kmst.ca</a>
+                    {% for item in current_site.root_page.get_children.live.in_menu %}
+                        <a href="{% pageurl item %}">{{ item.title }}</a>
+                    {% endfor %}
+                </nav>
+            </div>
+        </div></div>
+        <svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+            <path class="w1" d="M0 22 C260 0 520 40 820 20 S1260 4 1440 16 V64 H0z"/>
+            <path class="w2" d="M0 40 C320 22 660 58 1000 38 S1340 28 1440 34 V72 H0z"/>
+        </svg>
+    </section>
 {% endblock %}
+
+{% block content %}{% endblock %}

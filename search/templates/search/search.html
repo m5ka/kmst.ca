@@ -5,57 +5,55 @@
 
 {% block nav_search %}{% endblock %}
 
-{% block breadcrumb %}{% endblock %}
+{% block page_header %}
+    <div class="page-head">
+        <div class="row"><div class="col-12">
+            <h1 class="p-heading--2">Sagi</h1>
+            <form class="p-search-box" action="{% url "search" %}" method="get" role="search">
+                <label class="u-off-screen" for="id_query">Sagi</label>
+                <input type="search" id="id_query" class="p-search-box__input" name="iskatis" autocomplete="off" required{% if search_query %} value="{{ search_query }}"{% endif %}>
+                <button type="reset" class="p-search-box__reset"><i class="p-icon--close">Uddā</i></button>
+                <button type="submit" class="p-search-box__button"><i class="p-icon--search">Sagi</i></button>
+            </form>
+        </div></div>
+    </div>
+{% endblock page_header %}
 
 {% block content %}
-    <form action="{% url 'search' %}" method="get" class="search-form">
-        <label for="id_query" class="search-form__label">Sagi</label>
-        <div class="search-form__control">
-            <input class="search-form__input" id="id_query" type="text" name="iskatis"{% if search_query %} value="{{ search_query }}"{% endif %}>
-            <button type="submit" class="search-form__button" aria-label="Sagi">
-                <i class="bx bx-search"></i>
-            </button>
-        </div>
-    </form>
-
-{% if search_results %}
-<ul>
-    {% for result in search_results %}
-    <li>
-        <a href="{% pageurl result %}" class="search-result">
-            <h4 class="search-result__title">{{ result }}</h4>
-            {% if result.search_description %}
-                <p class="search-result__description">{{ result.search_description }}</p>
+    <section class="p-section band">
+        <div class="row"><div class="col-8">
+            {% if search_results %}
+                <ul class="p-list--divided nlist">
+                    {% for result in search_results %}
+                        <li class="p-list__item">
+                            <h2><a href="{% pageurl result %}">{{ result }}</a></h2>
+                            {% if result.search_description %}<p class="u-no-margin--bottom">{{ result.search_description }}</p>{% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+                {% if search_results.has_previous or search_results.has_next %}
+                    <nav class="p-pagination">
+                        <ol class="p-pagination__items">
+                            {% if search_results.has_previous %}
+                                <li class="p-pagination__item">
+                                    <a class="p-pagination__link--previous" href="{% url "search" %}?iskatis={{ search_query|urlencode }}&amp;laubam={{ search_results.previous_page_number }}"><i class="p-icon--chevron-down">Frnā</i></a>
+                                </li>
+                            {% endif %}
+                            <li class="p-pagination__item"><span class="p-pagination__link is-active">{{ search_results.number }}</span></li>
+                            {% if search_results.has_next %}
+                                <li class="p-pagination__item">
+                                    <a class="p-pagination__link--next" href="{% url "search" %}?iskatis={{ search_query|urlencode }}&amp;laubam={{ search_results.next_page_number }}"><i class="p-icon--chevron-down">Seqntī</i></a>
+                                </li>
+                            {% endif %}
+                        </ol>
+                    </nav>
+                {% endif %}
+            {% elif search_query %}
+                <p class="p-heading--4">Ēnu kankutjām.</p>
+                <p>Sagi kam saniskasi urdai.</p>
+            {% else %}
+                <p>Fiki Iswām iskatim uferi</p>
             {% endif %}
-        </a>
-    </li>
-    {% endfor %}
-</ul>
-
-    {% if search_results.has_previous or search_results.has_next %}
-    <div class="search-paginator">
-        {% if search_results.has_previous %}
-            <a
-                href="{% url 'search' %}?iskatis={{ search_query|urlencode }}&amp;laubam={{ search_results.previous_page_number }}"
-                class="search-paginator__link"
-            ><i class="bx bx-arrow-left"></i> Frnā</a>
-        {% endif %}
-
-        {% if search_results.has_next %}
-            <a
-                href="{% url 'search' %}?iskatis={{ search_query|urlencode }}&amp;laubam={{ search_results.next_page_number }}"
-                class="search-paginator__link"
-            >Seqntī <i class="bx bx-arrow-right"></i></a>
-        {% endif %}
-    </div>
-    {% endif %}
-
-
-
-{% elif search_query %}
-    <p class="large">Ēnu kankutjām.</p>
-    <p>Sagi kam saniskasi urdai.</p>
-{% else %}
-    <p class="center">Fiki Iswām iskatim uferi</p>
-{% endif %}
+        </div></div>
+    </section>
 {% endblock %}

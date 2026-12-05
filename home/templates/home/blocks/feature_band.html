@@ -1,0 +1,27 @@
+{% with hl=value.heading|yesno:"h3,h2" %}
+<section class="p-section lw"{% if value.anchor %} id="{{ value.anchor }}"{% endif %}>
+    <svg class="bloom" viewBox="0 0 164 158" aria-hidden="true"><use href="#blossom" fill="currentColor"/></svg>
+    <div class="row"><div class="col-8">
+        {% if value.heading or value.intro %}<div class="sec-head">
+            {% include "home/includes/section_heading.html" with heading=value.heading %}
+            {% if value.intro %}<p class="lede">{{ value.intro }}</p>{% endif %}
+        </div>{% endif %}
+    </div></div>
+    <div class="row">
+        {% for card in value.cards %}
+            <div class="col-4 {% if forloop.first %}col-medium-6{% else %}col-medium-3{% endif %}">
+                <div class="lwc {{ card.style }}">
+                    <svg class="st" viewBox="0 0 100 95" aria-hidden="true"><use href="#star"/></svg>
+                    {% if card.highlight %}<span class="big">{{ card.highlight }}</span>{% endif %}
+                    <{{ hl }} class="p-heading--4">{{ card.title }}</{{ hl }}>
+                    {% if card.text %}<p>{{ card.text }}</p>{% endif %}
+                    {% if card.link.href %}<p><a href="{{ card.link.href }}">{{ card.link.text }}</a></p>{% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% if value.button.href %}
+        <div class="row"><div class="col-12"><a class="p-button--positive" href="{{ value.button.href }}">{{ value.button.text }}</a></div></div>
+    {% endif %}
+</section>
+{% endwith %}
