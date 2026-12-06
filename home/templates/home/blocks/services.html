@@ -19,11 +19,11 @@
                     {% if category.top_services %}
                         <ul class="p-list">
                             {% for service in category.top_services %}
-                                <li class="p-list__item"><a href="{% pageurl service %}">{{ service.title }}</a></li>
+                                <li class="p-list__item"><a href="{% pageurl service %}"><span>{{ service.title }}</span><i class="bx bx-chevron-right" aria-hidden="true"></i></a></li>
                             {% endfor %}
                         </ul>
                     {% endif %}
-                    <a class="all" href="{% pageurl category %}">{{ category.title }} ›</a>
+                    <a class="all" href="{% pageurl category %}"><span>{{ category.title }}</span><i class="bx bx-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
         {% endfor %}

@@ -198,9 +198,17 @@ body.is-dark .hero .p-search-box { --vf-color-background-inputs: #2a1416; --vf-c
 .cat :is(h2, h3) a:hover { text-decoration: underline; }
 .cat .tagline { color: var(--vf-color-text-muted); }
 .cat .tagline > * + * { margin-top: .5rem; }
-.cat .p-list .p-list__item { margin: 0; padding: 0; }
-.cat .p-list .p-list__item + .p-list__item { padding-top: .25rem; }
-.cat .all, .cat .all:visited { margin-top: auto; color: var(--c); font-weight: 600; }
+/* Accent stays in the bar, icon tile and small markers; link text stays neutral */
+.cat .p-list { border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.cat .p-list .p-list__item { margin: 0; padding: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.cat .p-list .p-list__item a, .cat .p-list .p-list__item a:visited { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .45rem 0; color: var(--vf-color-text-default); text-decoration: none; }
+.cat .p-list .p-list__item a .bx { flex: none; color: var(--c, var(--red)); font-size: 1.1em; opacity: .6; transition: transform .15s, opacity .15s; }
+.cat .p-list .p-list__item a:hover span { text-decoration: underline; text-decoration-color: var(--c, var(--red)); text-underline-offset: .2em; }
+.cat .p-list .p-list__item a:hover .bx { opacity: 1; transform: translateX(2px); }
+.cat .all, .cat .all:visited { margin-top: auto; padding-top: .5rem; display: inline-flex; align-items: center; gap: .35rem; align-self: flex-start; color: var(--vf-color-text-default); font-weight: 600; text-decoration: none; }
+.cat .all .bx { color: var(--c, var(--red)); font-size: 1.25em; transition: transform .15s; }
+.cat .all:hover span { text-decoration: underline; text-decoration-color: var(--c, var(--red)); text-underline-offset: .2em; }
+.cat .all:hover .bx { transform: translateX(3px); }
 
 /* ── Quick tasks ───────────────────────────────────────────────── */
 .qa, .qa:visited { display: block; height: calc(100% - 1.5rem); text-decoration: none !important; color: inherit; border-top: 4px solid var(--red); transition: transform .15s, box-shadow .15s; }
