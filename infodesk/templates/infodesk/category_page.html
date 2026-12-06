@@ -35,8 +35,11 @@
                 {% for child in group.pages %}
                     <div class="col-4 col-medium-3">
                         <a class="p-card svc-link" href="{% pageurl child %}">
-                            <h3 class="p-heading--5">{{ child.title }}</h3>
-                            {% if child.search_description %}<p>{{ child.search_description }}</p>{% endif %}
+                            <div class="svc-link__body">
+                                <h3 class="p-heading--5">{{ child.title }}</h3>
+                                {% if child.search_description %}<p>{{ child.search_description }}</p>{% endif %}
+                            </div>
+                            <i class="bx bx-chevron-right" aria-hidden="true"></i>
                         </a>
                     </div>
                 {% endfor %}

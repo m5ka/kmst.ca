@@ -308,9 +308,14 @@ body.is-dark .faq .p-accordion__tab[aria-expanded="true"] { color: #f5a3a3; }
 .topic-hero .ic .bx { display: block; }
 .topic-hero .tagline, .topic-hero .tagline p { color: rgba(255, 255, 255, .88); max-width: 40em; }
 .topic-group h2 { border-bottom: 3px solid var(--c, var(--red)); width: fit-content; padding-bottom: .25rem; }
-.svc-link, .svc-link:visited { display: block; height: calc(100% - 1.5rem); text-decoration: none !important; color: inherit; border-left: 4px solid var(--c, var(--red)); transition: transform .15s, box-shadow .15s; }
+/* Service cards: neutral text, accent only in the edge, chevron and hover underline */
+.svc-link, .svc-link:visited { display: flex; align-items: center; gap: 1rem; height: calc(100% - 1.5rem); text-decoration: none !important; color: inherit; border-left: 4px solid var(--c, var(--red)); transition: transform .15s, box-shadow .15s; }
 .svc-link:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, .12); transform: translateY(-2px); }
-.svc-link h3 { color: var(--vf-color-link-default); margin-bottom: .25rem; }
+.svc-link__body { flex: 1; min-width: 0; }
+.svc-link h3 { color: var(--vf-color-text-default); margin-bottom: .25rem; }
+.svc-link:hover h3 { text-decoration: underline; text-decoration-color: var(--c, var(--red)); text-underline-offset: .2em; }
+.svc-link > .bx { flex: none; color: var(--c, var(--red)); font-size: 1.5rem; opacity: .6; transition: transform .15s, opacity .15s; }
+.svc-link:hover > .bx { opacity: 1; transform: translateX(3px); }
 .svc-link p { color: var(--vf-color-text-muted); margin-bottom: 0; }
 
 /* Article header */
