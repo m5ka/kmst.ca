@@ -71,7 +71,10 @@ class ContentPage(Page):
         FilterField("subcategory"),
     ]
 
+    # Under the homepage, a content page is a standalone static page
+    # (e.g. /terms-of-use/) rather than a service within a category
     parent_page_types = [
+        "home.HomePage",
         "infodesk.CategoryPage",
         "infodesk.ContentPage",
         "wagtailcore.Page",
