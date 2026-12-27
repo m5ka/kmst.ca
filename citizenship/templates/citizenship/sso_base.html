@@ -6,8 +6,8 @@
     footer go, and the form sits on an identity-document card.
 {% endcomment %}
 
-{% block title %}{% if heading %}{{ heading }}{% else %}{% text "samitis.name" %}{% endif %}{% endblock %}
-{% block title_suffix %}| {% text "samitis.name" %}{% endblock %}
+{% block title %}{% if heading %}{{ heading }}{% else %}{% text "identity.name" %}{% endif %}{% endblock %}
+{% block title_suffix %}| {% text "identity.name" %}{% endblock %}
 
 {% block body_class %}template-sso{% endblock %}
 
@@ -26,7 +26,7 @@
             <header class="sso__band">
                 <svg class="sso__guilloche" viewBox="0 0 400 168" preserveAspectRatio="none" aria-hidden="true"></svg>
                 <span class="sso__seal" aria-hidden="true"><svg viewBox="0 0 164 158"><use href="#blossom"/></svg></span>
-                <p class="sso__wordmark">{% text "samitis.name" %}</p>
+                <p class="sso__wordmark">{% text "identity.name" %}</p>
             </header>
 
             <div class="sso__body">

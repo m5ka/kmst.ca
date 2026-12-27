@@ -8,6 +8,6 @@
 {% block error_actions %}
     {{ block.super }}
     {% if not request.user.is_authenticated %}
-        <a href="{% url "citizenship:login" %}?next={{ request.get_full_path|urlencode }}"><i class="bx bx-user" aria-hidden="true"></i>&ensp;{% text "samitis.name" %}</a>
+        <a href="{% url "citizenship:login" %}?next={{ request.get_full_path|urlencode }}"><i class="bx bx-user" aria-hidden="true"></i>&ensp;{% text "identity.name" %}</a>
     {% endif %}
 {% endblock %}

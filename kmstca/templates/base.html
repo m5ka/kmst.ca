@@ -89,7 +89,7 @@
                             <li class="p-navigation__item"><a class="p-navigation__link" href="{% url "search" %}"><i class="p-icon--search is-light"></i>&ensp;{% text "nav.search" %}</a></li>
                         {% endblock nav_search %}
                         {% if current_site.is_default_site %}
-                            <li class="p-navigation__item"><a class="p-navigation__link" href="{% url "citizenship:dashboard" %}"><i class="p-icon--user is-light"></i>&ensp;{% text "samitis.name" %}</a></li>
+                            <li class="p-navigation__item"><a class="p-navigation__link" href="{% url "citizenship:dashboard" %}"><i class="p-icon--user is-light"></i>&ensp;{% text "identity.name" %}</a></li>
                         {% endif %}
                     </ul>
                 </nav>

@@ -51,7 +51,7 @@ msgid "site.owner"
 msgstr "Kasnanī"
 
 #. Name of the citizen portal, wherever it appears
-msgid "samitis.name"
+msgid "identity.name"
 msgstr "Mēn Samitis"
 
 # ── Search ──────────────────────────────────────────────────────
