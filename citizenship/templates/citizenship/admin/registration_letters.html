@@ -33,9 +33,9 @@ issue new letters if needed (this revokes the previous code).</p>
 {% for letter in letters %}
 <section class="letter">
     <p>{{ letter.citizen.full_name }}<br>{{ letter.citizen.postal_address|linebreaksbr }}</p>
-    <p>Your Mēn Samitis registration code. Use it with your citizen ID to create your account. Do not share it with anyone; government staff will never ask for it.</p>
-    <p>Citizen ID: <code>{{ letter.citizen.citizen_id }}</code></p>
-    <p>Registration code: <code>{{ letter.code }}</code></p>
+    <p>{% text "letter.explanation" %}</p>
+    <p>{% text "letter.citizen_id" %} <code>{{ letter.citizen.citizen_id }}</code></p>
+    <p>{% text "letter.code" %} <code>{{ letter.code }}</code></p>
 </section>
 {% endfor %}
 {% endblock %}

@@ -7,6 +7,8 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group, Permission
 from django.contrib.auth.password_validation import MinimumLengthValidator
+from django.template import engines
+from django.urls import reverse
 from django.utils import translation
 
 from translations.apps import reload_catalogues
@@ -157,3 +159,38 @@ def test_menu_item_needs_the_permission(client, db, settings, base_url):
         Permission.objects.get(codename="edit_translations")
     )
     assert base_url in client.get(home).content.decode()
+
+
+def test_website_text_can_be_edited(translator, base_url, live_po):
+    save(translator, base_url, live_po, "search.empty", "Neujā")
+    assert "Neujā" in translator.get(reverse("search")).content.decode()
+
+
+@pytest.mark.parametrize(
+    "key, broken, valid",
+    [
+        ("date.days_ago", "%(days)s x", "x %(count)s"),
+        ("date.days_ago", "no number", "%(count)s x"),
+        ("login.register_prompt", "no link", "x <a>y</a>"),
+        ("nav.search", "<a>x</a>", "100%"),
+    ],
+)
+def test_website_text_is_compared_to_its_default(
+    translator, base_url, live_po, key, broken, valid
+):
+    response = save(translator, base_url, live_po, key, broken)
+    assert "Not saved" in response.content.decode()
+    assert polib.pofile(str(live_po)).find(key).msgstr != broken
+    save(translator, base_url, live_po, key, valid)
+    assert polib.pofile(str(live_po)).find(key).msgstr == valid
+
+
+def test_default_text_is_shown_with_its_key(translator, base_url, live_po):
+    page = translator.get(f"{base_url}files/project/x-wadgaris/0/?query=nav.search")
+    assert "nav.search<br>Sagitis" in page.content.decode()
+
+
+def test_edited_text_is_escaped(translator, base_url, live_po):
+    save(translator, base_url, live_po, "search.empty", '<script>"100%"')
+    template = engines["django"].from_string('{% text "search.empty" %}')
+    assert template.render() == "&lt;script&gt;&quot;100%&quot;"

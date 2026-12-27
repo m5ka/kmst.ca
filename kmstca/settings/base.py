@@ -84,7 +84,9 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "wagtail.contrib.settings.context_processors.settings",
-            ]
+            ],
+            # {% text %}, needed in nearly every template
+            "builtins": ["kmstca.templatetags.oderian"],
         },
     },
 ]
@@ -204,8 +206,8 @@ SECURE_CSP_REPORT_ONLY = {
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-# The public site is in Oderian. Django has no Oderian catalogue of its own, so
-# translations of its built-in messages live in locale/ (compiled to .mo
+# The public site is in Oderian. Its text, including translations of Django's
+# built-in messages, lives in locale/ (compiled to .mo
 # by `make messages`; Django refuses to start without a compiled catalogue for
 # LANGUAGE_CODE). The admin portals are always served in English, see
 # kmstca.middleware.AdminLanguageMiddleware.
@@ -226,12 +228,11 @@ django.conf.locale.LANG_INFO = {
     },
 }
 
-# Oderian translations of Django's built-in messages.
+# The site's own text and Oderian translations of Django's built-in messages.
 #
-# Do not run `makemessages`: it rewrites the .po file from strings marked in this
-# project's code, and comments out every entry it can't find there, which is
-# all of Django's. If you ever start marking strings for translation, give them
-# their own directory first, listed before this one.
+# Do not run `makemessages`: it can't see the keys used by kmstca.text, and comments
+# out every entry it can't find in this project's code. Add new keys to the .po file
+# by hand; the tests check that it matches the keys in use.
 #
 # Staff edit translations on the live site, under "Translations" in the CMS. The
 # editor (django-rosetta) works on a copy in LIVE_LOCALE_DIR, a persistent volume
@@ -243,7 +244,7 @@ LOCALE_PATHS = [LIVE_LOCALE_DIR, REPO_LOCALE_DIR]
 
 ROSETTA_ACCESS_CONTROL_FUNCTION = "kmstca.access.can_edit_translations"
 ROSETTA_EXCLUDED_PATHS = [str(REPO_LOCALE_DIR)]
-ROSETTA_SHOW_OCCURRENCES = False
+ROSETTA_MESSAGES_PER_PAGE = 25
 
 # Wagtail page content is in Oderian; the Wagtail admin UI stays in English.
 WAGTAIL_CONTENT_LANGUAGES = LANGUAGES

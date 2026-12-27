@@ -1,12 +1,16 @@
 import copy
 import re
+from functools import cached_property
+from pathlib import Path
 from threading import Lock
 
+import polib
+from django.conf import settings
 from django.contrib import messages
 from django.http import HttpResponseRedirect
 from rosetta.views import TranslationFormView
 
-from translations.catalogue import format_errors
+from translations.catalogue import format_errors, is_key
 
 FIELD = re.compile(r"^m_([0-9a-f]+)(?:_([0-9]+))?$")
 
@@ -29,10 +33,26 @@ class SafeTranslationFormView(TranslationFormView):
         for text in rejected:
             messages.error(
                 request,
-                "Not saved, because its placeholders (such as %(name)s) don't match "
-                f"the original: {text}",
+                "Not saved, because its placeholders (such as %(name)s) or tags (such "
+                f"as <a>) don't match the original: {text}",
             )
         return HttpResponseRedirect(request.get_full_path()) if rejected else response
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # A key says little: show the default text with it. The page's warning about
+        # placeholders also compares translations to what is shown here.
+        for message in context["rosetta_messages"]:
+            default = self.defaults.find(message.msgid)
+            if is_key(message.msgid) and default is not None:
+                message.msgid = f"{message.msgid}\n{default.msgstr}"
+        return context
+
+    @cached_property
+    def defaults(self) -> polib.POFile:
+        """The repository's version of the file being edited."""
+        file = Path(*Path(self.po_file_path).parts[-3:])  # language/LC_MESSAGES/…
+        return polib.pofile(str(settings.REPO_LOCALE_DIR / file))
 
     def _drop_broken(self, request) -> list[str]:
         """Remove broken translations from the submitted form; return their text."""
@@ -59,7 +79,9 @@ class SafeTranslationFormView(TranslationFormView):
                 entry.msgstr,
                 entry.msgstr_plural,
             )
-            if changed and format_errors(edit, self.po_file.metadata):
+            if changed and format_errors(
+                edit, self.po_file.metadata, self.defaults.find(entry.msgid)
+            ):
                 for name, _, _ in fields:
                     del data[name]
                 rejected.append(" / ".join(text for _, _, text in fields))

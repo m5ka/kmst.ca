@@ -90,3 +90,18 @@ def test_unreadable_live_file_does_not_stop_the_site(dirs):
     merge_all(repo, live)
     assert read(live) == {"a": "1"}
     assert (live / PO).with_name("django.broken.po").read_text() == "not a po file"
+
+
+def test_broken_edit_of_website_text_is_ignored(dirs):
+    repo, live = dirs
+    write(repo, **{"date.ago": "%(count)s ago"})
+    # Keys aren't flagged as python-format in the real catalogue either
+    path = repo / PO
+    path.write_text(path.read_text().replace("#, python-format\n", ""))
+    merge_all(repo, live)
+    edit(live, "date.ago", "%(nope)s ago")
+    merge_all(repo, live)
+    assert read(live) == {"date.ago": "%(count)s ago"}
+    edit(live, "date.ago", "ago %(count)s")
+    merge_all(repo, live)
+    assert read(live) == {"date.ago": "ago %(count)s"}

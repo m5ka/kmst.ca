@@ -53,7 +53,7 @@ def merge(repo: polib.POFile, live: polib.POFile, base: polib.POFile) -> polib.P
         edit = edits.pop(_key(entry), None)
         if edit is None:
             continue
-        if errors := format_errors(edit, repo.metadata):
+        if errors := format_errors(edit, repo.metadata, default=entry):
             logger.warning("Ignoring broken edit of %r: %s", entry.msgid, errors)
             continue
         entry.msgstr = edit.msgstr

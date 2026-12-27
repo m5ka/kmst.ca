@@ -2,7 +2,7 @@
 <html lang="x-wadgaris" dir="ltr">
     <head>
         <meta charset="utf-8" />
-        <title>Nēlam esti qad weirē</title>
+        <title>{% text "error.server_title" %}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +53,7 @@
   <symbol id="star" viewBox="0 0 100 95"><path d="M 34.303 13.750 C 34.632 20.488, 34.586 25.981, 34.201 25.958 C 33.815 25.935, 28.401 24.864, 22.170 23.578 L 10.839 21.239 14.156 24.869 C 15.981 26.866, 19.703 30.851, 22.428 33.725 C 25.153 36.599, 27.184 39.128, 26.941 39.345 C 26.699 39.562, 22.088 42.142, 16.696 45.078 C 5.547 51.148, 5.519 51.081, 19.968 52.906 C 25.175 53.564, 29.582 54.248, 29.760 54.426 C 29.938 54.604, 28.246 59.363, 26 65 C 23.754 70.637, 22.106 75.440, 22.338 75.672 C 22.571 75.904, 26.971 73.389, 32.117 70.084 C 37.263 66.778, 41.767 64.395, 42.124 64.787 C 42.482 65.179, 44.270 70.108, 46.097 75.740 C 47.924 81.373, 49.714 85.648, 50.076 85.240 C 50.437 84.833, 51.994 80.225, 53.535 75 C 55.077 69.775, 56.659 65.126, 57.050 64.669 C 57.442 64.212, 61.303 66.052, 65.631 68.759 C 69.959 71.466, 74.506 74.215, 75.736 74.868 C 78.331 76.246, 78.489 76.832, 72.593 63.157 C 70.615 58.569, 69.208 54.472, 69.467 54.054 C 69.726 53.635, 74.114 52.746, 79.219 52.077 C 93.570 50.198, 93.480 50.363, 83.053 44.975 C 77.957 42.341, 73.308 39.708, 72.722 39.122 C 71.969 38.369, 73.520 35.925, 78.014 30.779 C 81.510 26.775, 84.991 22.758, 85.749 21.851 C 86.936 20.431, 85.714 20.536, 76.976 22.601 C 61.689 26.214, 62.876 27.024, 63.648 13.500 C 64.009 7.175, 64.050 2, 63.739 2 C 63.428 2, 60.097 6.050, 56.336 10.999 C 52.576 15.949, 49.225 19.999, 48.889 19.999 C 48.552 20, 44.998 15.838, 40.991 10.750 L 33.705 1.500 34.303 13.750"/></symbol>
 </svg>
 
-        <div class="gov"><p><svg aria-hidden="true"><use href="#flag"/></svg>Wārantī saitām Kasnanīs Kmstaimares</p></div>
+        <div class="gov"><p><svg aria-hidden="true"><use href="#flag"/></svg>{% text "site.official" %}</p></div>
         <header class="bar">
             <div>
                 <a class="mark" href="/">
@@ -70,8 +70,8 @@
             <svg class="star" style="width:18px;height:17px;left:82%;top:58%" viewBox="0 0 100 95" aria-hidden="true"><use href="#star"/></svg>
             <div class="inner">
                 <p class="code" aria-hidden="true">5<span>0</span>0</p>
-                <h1>Nēlam esti qad weirē</h1>
-                <p class="lede">Bānimi, tngiti qes weiram santm — etjē sagi maks.</p>
+                <h1>{% text "error.server_title" %}</h1>
+                <p class="lede">{% text "error.server" %}</p>
                 <div class="actions">
                     <a class="btn btn--primary" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>kmst.ca</a>
                 </div>
@@ -82,6 +82,6 @@
             </svg>
         </main>
 
-        <footer class="foot"><p>Kasnanī · kmst.ca</p></footer>
+        <footer class="foot"><p>{% text "site.owner" %} · kmst.ca</p></footer>
     </body>
 </html>

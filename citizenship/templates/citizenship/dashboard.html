@@ -2,21 +2,21 @@
 {% load oderian %}
 
 {% block body %}
-    <table aria-label="Iswām tfalits-staukā">
+    <table aria-label="{% text "account.table" %}">
         <tbody>
-            <tr><th scope="row">Tfalits-samitis</th><td><code>{{ citizen.citizen_id }}</code></td></tr>
-            <tr><th scope="row">Namanes/nīs</th><td>{{ citizen.given_names }}</td></tr>
-            <tr><th scope="row">Tkinamar</th><td>{{ citizen.family_name }}</td></tr>
-            <tr><th scope="row">Brtideinas</th><td>{{ citizen.date_of_birth|oderian_date }}</td></tr>
-            {% if citizen.place_of_birth %}<tr><th scope="row">Brtistātis</th><td>{{ citizen.place_of_birth }}</td></tr>{% endif %}
+            <tr><th scope="row">{% text "account.citizen_id" %}</th><td><code>{{ citizen.citizen_id }}</code></td></tr>
+            <tr><th scope="row">{% text "account.given_names" %}</th><td>{{ citizen.given_names }}</td></tr>
+            <tr><th scope="row">{% text "account.family_name" %}</th><td>{{ citizen.family_name }}</td></tr>
+            <tr><th scope="row">{% text "account.date_of_birth" %}</th><td>{{ citizen.date_of_birth|oderian_date }}</td></tr>
+            {% if citizen.place_of_birth %}<tr><th scope="row">{% text "account.place_of_birth" %}</th><td>{{ citizen.place_of_birth }}</td></tr>{% endif %}
         </tbody>
     </table>
-    <p>Ibē weirā esti kī margatjā, rādi kam kmstaimari.</p>
+    <p>{% text "account.mistake" %}</p>
     <div class="p-form p-form--inline">
-        <a class="p-button" href="{% url "citizenship:password_change" %}">Wandi klaurūnām</a>
+        <a class="p-button" href="{% url "citizenship:password_change" %}">{% text "password.change" %}</a>
         <form method="post" action="{% url "citizenship:logout" %}" style="display:inline">
             {% csrf_token %}
-            <button type="submit" class="p-button--base">Usbina</button>
+            <button type="submit" class="p-button--base">{% text "account.logout" %}</button>
         </form>
     </div>
 {% endblock %}

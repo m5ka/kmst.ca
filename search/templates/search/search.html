@@ -1,19 +1,19 @@
 {% extends "base.html" %}
 {% load static wagtailcore_tags %}
 
-{% block title %}Sagi{% endblock %}
+{% block title %}{% text "search.title" %}{% endblock %}
 
 {% block nav_search %}{% endblock %}
 
 {% block page_header %}
     <div class="page-head">
         <div class="row"><div class="col-12">
-            <h1 class="p-heading--2">Sagi</h1>
+            <h1 class="p-heading--2">{% text "search.title" %}</h1>
             <form class="p-search-box" action="{% url "search" %}" method="get" role="search">
-                <label class="u-off-screen" for="id_query">Sagi</label>
+                <label class="u-off-screen" for="id_query">{% text "search.submit" %}</label>
                 <input type="search" id="id_query" class="p-search-box__input" name="iskatis" autocomplete="off" required{% if search_query %} value="{{ search_query }}"{% endif %}>
-                <button type="reset" class="p-search-box__reset"><i class="p-icon--close">Uddā</i></button>
-                <button type="submit" class="p-search-box__button"><i class="p-icon--search">Sagi</i></button>
+                <button type="reset" class="p-search-box__reset"><i class="p-icon--close">{% text "search.clear" %}</i></button>
+                <button type="submit" class="p-search-box__button"><i class="p-icon--search">{% text "search.submit" %}</i></button>
             </form>
         </div></div>
     </div>
@@ -36,23 +36,23 @@
                         <ol class="p-pagination__items">
                             {% if search_results.has_previous %}
                                 <li class="p-pagination__item">
-                                    <a class="p-pagination__link--previous" href="{% url "search" %}?iskatis={{ search_query|urlencode }}&amp;laubam={{ search_results.previous_page_number }}"><i class="p-icon--chevron-down">Frnā</i></a>
+                                    <a class="p-pagination__link--previous" href="{% url "search" %}?iskatis={{ search_query|urlencode }}&amp;laubam={{ search_results.previous_page_number }}"><i class="p-icon--chevron-down">{% text "search.previous" %}</i></a>
                                 </li>
                             {% endif %}
                             <li class="p-pagination__item"><span class="p-pagination__link is-active">{{ search_results.number }}</span></li>
                             {% if search_results.has_next %}
                                 <li class="p-pagination__item">
-                                    <a class="p-pagination__link--next" href="{% url "search" %}?iskatis={{ search_query|urlencode }}&amp;laubam={{ search_results.next_page_number }}"><i class="p-icon--chevron-down">Seqntī</i></a>
+                                    <a class="p-pagination__link--next" href="{% url "search" %}?iskatis={{ search_query|urlencode }}&amp;laubam={{ search_results.next_page_number }}"><i class="p-icon--chevron-down">{% text "search.next" %}</i></a>
                                 </li>
                             {% endif %}
                         </ol>
                     </nav>
                 {% endif %}
             {% elif search_query %}
-                <p class="p-heading--4">Ēnu kankutjām.</p>
-                <p>Sagi kam saniskasi urdai.</p>
+                <p class="p-heading--4">{% text "search.no_results" %}</p>
+                <p>{% text "search.no_results_hint" %}</p>
             {% else %}
-                <p>Fiki Iswām iskatim uferi</p>
+                <p>{% text "search.empty" %}</p>
             {% endif %}
         </div></div>
     </section>

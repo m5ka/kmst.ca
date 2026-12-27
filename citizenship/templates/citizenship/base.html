@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}{{ heading|default:"Mēn Samitis" }}{% endblock %}
+{% block title %}{% if heading %}{{ heading }}{% else %}{% text "samitis.name" %}{% endif %}{% endblock %}
 
 {% block page_header %}
     <div class="page-head">
         <div class="row"><div class="col-12">
-            <p class="u-no-margin--bottom"><i class="p-icon--user"></i>&ensp;Mēn Samitis</p>
-            <h1 class="p-heading--2">{{ heading|default:"Mēn Samitis" }}</h1>
+            <p class="u-no-margin--bottom"><i class="p-icon--user"></i>&ensp;{% text "samitis.name" %}</p>
+            <h1 class="p-heading--2">{% if heading %}{{ heading }}{% else %}{% text "samitis.name" %}{% endif %}</h1>
         </div></div>
     </div>
 {% endblock page_header %}

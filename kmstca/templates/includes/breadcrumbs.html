@@ -1,5 +1,5 @@
 {% load wagtailcore_tags %}
-<nav class="p-breadcrumbs" aria-label="Wartistigā">
+<nav class="p-breadcrumbs" aria-label="{% text "nav.breadcrumbs" %}">
     <ol class="p-breadcrumbs__items">
         {% for ancestor in page.get_ancestors %}
             {% if ancestor.depth > 1 %}

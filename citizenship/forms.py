@@ -1,21 +1,17 @@
 from django import forms
 from django.contrib.auth import get_user_model, password_validation
 from django.contrib.auth.forms import PasswordChangeForm
+from django.utils.translation import gettext
 
 from citizenship import citizen_id as cid
 from citizenship import services
 from kmstca import throttle
+from kmstca.text import text_lazy
 
-GENERIC_REGISTRATION_ERROR = (
-    "Arnints ne stai Iswām samitis. Suja etjē Iswām tfalits-samitim a rūnām en "
-    "fikmari, ar etjē sagi."
-)
-ALREADY_REGISTERED_ERROR = (
-    "Jau stai nedār kam kjai tfalits-samitei. Enbina enstātei, we rādi kam "
-    "kmstaimari ibē esqe ne jānwas nēsti Iswām neudār."
-)
-TOO_MANY_ATTEMPTS_ERROR = "Uferi sagilas/ā esta. Qei malē ar etjē sagi."
-GENERIC_LOGIN_ERROR = "Weirā tfalits-samitis we klaurūnā."
+GENERIC_REGISTRATION_ERROR = text_lazy("register.not_verified")
+ALREADY_REGISTERED_ERROR = text_lazy("register.already_registered")
+TOO_MANY_ATTEMPTS_ERROR = text_lazy("login.too_many_attempts")
+GENERIC_LOGIN_ERROR = text_lazy("login.failed")
 
 
 def password_help_text() -> str:
@@ -37,7 +33,7 @@ class CitizenPasswordChangeForm(PasswordChangeForm):
 
 class CitizenIdField(forms.CharField):
     def __init__(self, **kwargs):
-        kwargs.setdefault("label", "Tfalites Samitis")
+        kwargs.setdefault("label", text_lazy("field.citizen_id"))
         kwargs.setdefault("max_length", 20)
         super().__init__(**kwargs)
         self.widget.attrs.update(
@@ -51,25 +47,25 @@ class CitizenIdField(forms.CharField):
 class RegistrationForm(forms.Form):
     citizen_id = CitizenIdField()
     code = forms.CharField(
-        label="Rūnā ufafikiteis",
+        label=text_lazy("field.code"),
         max_length=32,
-        help_text="Rūnā en da Iswām slālei fikmari.",
+        help_text=text_lazy("field.code_help"),
         widget=forms.TextInput(
             attrs={"autocomplete": "one-time-code", "spellcheck": "false"}
         ),
     )
     email = forms.EmailField(
-        label="Tkistātis saitrūskes",
+        label=text_lazy("field.email"),
         required=False,
         widget=forms.EmailInput(attrs={"autocomplete": "email"}),
     )
     password1 = forms.CharField(
-        label="Klaurūnā",
+        label=text_lazy("field.password"),
         strip=False,
         widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
     )
     password2 = forms.CharField(
-        label="Arni klaurūnām",
+        label=text_lazy("field.password_again"),
         strip=False,
         widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
     )
@@ -88,7 +84,10 @@ class RegistrationForm(forms.Form):
             return data
 
         if password1 != password2:
-            self.add_error("password2", "The two passwords do not match.")
+            # Django's own message, as shown when changing a password.
+            self.add_error(
+                "password2", gettext("The two password fields didn’t match.")
+            )
             return data
         User = get_user_model()
         try:
@@ -126,7 +125,7 @@ class RegistrationForm(forms.Form):
 class LoginForm(forms.Form):
     citizen_id = CitizenIdField()
     password = forms.CharField(
-        label="Klaurūnā",
+        label=text_lazy("field.password"),
         strip=False,
         widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}),
     )

@@ -1,4 +1,5 @@
-# Oderian translations of Django's built-in messages shown on the public site.
+# The public site's own text, by key (see kmstca/text.py), followed by Oderian
+# translations of Django's built-in messages.
 msgid ""
 msgstr ""
 "Project-Id-Version: kmst.ca\n"
@@ -10,6 +11,436 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# ── Every page ──────────────────────────────────────────────────
+
+#. Link for keyboard and screen reader users that jumps past the menu
+msgid "nav.skip"
+msgstr "Frawē glaufiktei"
+
+#. Name of the main menu, for screen readers
+msgid "nav.label"
+msgstr "Glawā"
+
+#. Button that opens the menu on small screens
+msgid "nav.open"
+msgstr "Stautā"
+
+#. Button that closes the menu on small screens
+msgid "nav.close"
+msgstr "Kleude stautām"
+
+#. Menu link to the search page
+msgid "nav.search"
+msgstr "Sagitis"
+
+#. Name of the breadcrumbs, for screen readers
+msgid "nav.breadcrumbs"
+msgstr "Wartistigā"
+
+#. Strip at the very top of every page. The explanation that opens below it is in the CMS under Settings
+msgid "site.official"
+msgstr "Wārantī saitām Kasnanīs Kmstaimares"
+
+#. Description of the flag in the footer, for screen readers
+msgid "site.flag"
+msgstr "Brattēn Kasnanīs"
+
+#. Copyright holder, when none is set in the CMS under Settings
+msgid "site.owner"
+msgstr "Kasnanī"
+
+#. Name of the citizen portal, wherever it appears
+msgid "samitis.name"
+msgstr "Mēn Samitis"
+
+# ── Search ──────────────────────────────────────────────────────
+
+#. Heading of the search page
+msgid "search.title"
+msgstr "Sagi"
+
+#. Button and label of search boxes
+msgid "search.submit"
+msgstr "Sagi"
+
+#. Button that empties the search box
+msgid "search.clear"
+msgstr "Uddā"
+
+#. Before the popular searches on the homepage
+msgid "search.popular"
+msgstr "Frēkis:"
+
+#. Shown before anything is searched for
+msgid "search.empty"
+msgstr "Fiki Iswām iskatim uferi"
+
+msgid "search.no_results"
+msgstr "Ēnu kankutjām."
+
+#. Advice below the message that nothing was found
+msgid "search.no_results_hint"
+msgstr "Sagi kam saniskasi urdai."
+
+#. Link to the previous page of results
+msgid "search.previous"
+msgstr "Frnā"
+
+#. Link to the next page of results
+msgid "search.next"
+msgstr "Seqntī"
+
+# ── Homepage, topics and news ───────────────────────────────────
+
+#. Description of the homepage illustration, for screen readers
+msgid "home.scene"
+msgstr "Daufram kasnannās tfaleis: demrā, brattēn kasnanīs a maunts wegnikā"
+
+#. Heading for services without a subcategory
+msgid "topic.other"
+msgstr "Aljā"
+
+#. Heading of the homepage news, until the homepage has its own content
+msgid "news.latest"
+msgstr "Neujases weittī"
+
+#. Tab that shows news of every category
+msgid "news.all"
+msgstr "Alnā"
+
+#. Heading above other articles
+msgid "news.related"
+msgstr "Lese auge"
+
+#. After the publication date. %(date)s is e.g. the text for 5 days ago
+msgid "news.updated"
+msgstr "wandints stalā %(date)s"
+
+#. News category
+msgid "news.category.politics"
+msgstr "Wettis"
+
+#. News category
+msgid "news.category.world"
+msgstr "Ardā"
+
+#. News category
+msgid "news.category.science"
+msgstr "Gnātjā"
+
+#. News category
+msgid "news.category.culture"
+msgstr "Teutā"
+
+#. News category
+msgid "news.category.environment"
+msgstr "Mbinektis"
+
+#. News category
+msgid "news.category.business"
+msgstr "Mejamtis"
+
+#. News category
+msgid "news.category.crime"
+msgstr "Wargdētjā"
+
+#. News category
+msgid "news.category.sports"
+msgstr "Gamān"
+
+#. News category
+msgid "news.category.opinion"
+msgstr "Gustus"
+
+# ── Dates ───────────────────────────────────────────────────────
+
+#. Month, in dates such as 5 … 2026
+msgid "date.month_1"
+msgstr "Gejām"
+
+#. Month, in dates such as 5 … 2026
+msgid "date.month_2"
+msgstr "Krnā"
+
+#. Month, in dates such as 5 … 2026
+msgid "date.month_3"
+msgstr "Krātjān"
+
+#. Month, in dates such as 5 … 2026
+msgid "date.month_4"
+msgstr "Wesrān"
+
+#. Month, in dates such as 5 … 2026
+msgid "date.month_5"
+msgstr "Melgintī"
+
+#. Month, in dates such as 5 … 2026
+msgid "date.month_6"
+msgstr "Lentān"
+
+#. Month, in dates such as 5 … 2026
+msgid "date.month_7"
+msgstr "Dassinī"
+
+#. Month, in dates such as 5 … 2026
+msgid "date.month_8"
+msgstr "Esanes"
+
+#. Month, in dates such as 5 … 2026
+msgid "date.month_9"
+msgstr "Kaitinān"
+
+#. Month, in dates such as 5 … 2026
+msgid "date.month_10"
+msgstr "Kerublēnt"
+
+#. Month, in dates such as 5 … 2026
+msgid "date.month_11"
+msgstr "Kruwanes"
+
+#. Month, in dates such as 5 … 2026
+msgid "date.month_12"
+msgstr "Jeqlā"
+
+#. Less than a minute ago
+msgid "date.now"
+msgstr "nu"
+
+#. One minute ago
+msgid "date.minute_ago"
+msgstr "frai qēsini"
+
+#. 2 to 59 minutes ago
+msgid "date.minutes_ago"
+msgstr "frai %(count)s qēsinamas"
+
+#. One hour ago
+msgid "date.hour_ago"
+msgstr "frai daitei"
+
+#. 2 to 23 hours ago
+msgid "date.hours_ago"
+msgstr "frai %(count)s daitimas"
+
+#. One day ago
+msgid "date.day_ago"
+msgstr "frai deinai"
+
+#. 2 to 14 days ago
+msgid "date.days_ago"
+msgstr "frai %(count)s deinamas"
+
+# ── Mēn Samitis: signing in ─────────────────────────────────────
+
+#. Heading and button of the sign-in page
+msgid "login.title"
+msgstr "Enbina"
+
+msgid "login.intro"
+msgstr "Enbina kam tfalits-samiteis da neudantm geldām kmstaimares."
+
+#. For someone signed in with an account that has no citizen ID
+msgid "login.signed_in_as"
+msgstr "Jau enbinalas/ā staita da <b>%(username)s</b>, ēn/nā tfalits-samitis nēsti. Etidāti enbinants kar kīm settim."
+
+#. The words between &lt;a&gt; and &lt;/a&gt; link to registration
+msgid "login.register_prompt"
+msgstr "Ēnu neudares? Ibē jau nemants stai Iswām fikmar ufafikiteis, makte <a>qretei neudarm</a>."
+
+#. Wrong citizen ID or password
+msgid "login.failed"
+msgstr "Weirā tfalits-samitis we klaurūnā."
+
+#. Also shown when registering
+msgid "login.too_many_attempts"
+msgstr "Uferi sagilas/ā esta. Qei malē ar etjē sagi."
+
+# ── Mēn Samitis: registering ────────────────────────────────────
+
+#. Heading. The introduction and help text of this page are in the CMS under Settings
+msgid "register.title"
+msgstr "Qre Iswām neudarm"
+
+#. Button
+msgid "register.submit"
+msgstr "Qre neudarm"
+
+#. The words between &lt;a&gt; and &lt;/a&gt; link to signing in
+msgid "register.login_prompt"
+msgstr "Jau ufafikilas/ā? <a>Enbina</a>."
+
+msgid "register.done"
+msgstr "Qrants stai Iswām neudār Mēn Samiteis."
+
+msgid "register.already_signed_in"
+msgstr "You are already signed in."
+
+#. The citizen ID and registration code don't match
+msgid "register.not_verified"
+msgstr "Arnints ne stai Iswām samitis. Suja etjē Iswām tfalits-samitim a rūnām en fikmari, ar etjē sagi."
+
+msgid "register.already_registered"
+msgstr "Jau stai nedār kam kjai tfalits-samitei. Enbina enstātei, we rādi kam kmstaimari ibē esqe ne jānwas nēsti Iswām neudār."
+
+# ── Mēn Samitis: form fields ────────────────────────────────────
+
+#. After the name of a field that may be left empty
+msgid "field.optional"
+msgstr "walimnas"
+
+msgid "field.citizen_id"
+msgstr "Tfalites Samitis"
+
+#. Registration code
+msgid "field.code"
+msgstr "Rūnā ufafikiteis"
+
+msgid "field.code_help"
+msgstr "Rūnā en da Iswām slālei fikmari."
+
+msgid "field.email"
+msgstr "Tkistātis saitrūskes"
+
+msgid "field.password"
+msgstr "Klaurūnā"
+
+msgid "field.password_again"
+msgstr "Arni klaurūnām"
+
+# ── Mēn Samitis: account ────────────────────────────────────────
+
+#. Name of the table of details, for screen readers
+msgid "account.table"
+msgstr "Iswām tfalits-staukā"
+
+msgid "account.citizen_id"
+msgstr "Tfalits-samitis"
+
+msgid "account.given_names"
+msgstr "Namanes/nīs"
+
+msgid "account.family_name"
+msgstr "Tkinamar"
+
+msgid "account.date_of_birth"
+msgstr "Brtideinas"
+
+msgid "account.place_of_birth"
+msgstr "Brtistātis"
+
+#. What to do if the details are wrong
+msgid "account.mistake"
+msgstr "Ibē weirā esti kī margatjā, rādi kam kmstaimari."
+
+#. Button
+msgid "account.logout"
+msgstr "Usbina"
+
+#. Heading and buttons for changing your password
+msgid "password.change"
+msgstr "Wandi klaurūnām"
+
+#. Button
+msgid "password.cancel"
+msgstr "Cancel"
+
+msgid "password.changed"
+msgstr "Wandints stai Iswām klaurūnā."
+
+# ── Mēn Samitis: accounts that can't be used ────────────────────
+
+#. For accounts without a citizen ID. The explanation is in the CMS under Settings
+msgid "no_citizen.title"
+msgstr "Jugalas nēsti kis neudār se kam tfalits-samitei"
+
+msgid "no_citizen.signed_in_as"
+msgstr "Enbinants staita da <b>%(username)s</b>. Ibē tfalits auge esta, usbina ar etjē enbina kam tfalites samitei."
+
+#. The same, for staff
+msgid "no_citizen.signed_in_as_staff"
+msgstr "Enbinants staita da <b>%(username)s</b>, uferwartus. Ibē tfalits auge esta, usbina ar etjē enbina kam tfalites samitei."
+
+#. Button
+msgid "no_citizen.logout"
+msgstr "Usbina a neude tfalites samiteis"
+
+#. Link to the CMS, for staff
+msgid "no_citizen.cms_admin"
+msgstr "Saitames uferwartutis"
+
+#. Link to the government admin portal, for staff
+msgid "no_citizen.gov_admin"
+msgstr "Kmstaimares uferwartutis"
+
+msgid "inactive.title"
+msgstr "Your citizen record is not active"
+
+#. %(status)s is one of the three texts below
+msgid "inactive.explanation"
+msgstr "Government services are only available while a citizen record is active. This record is currently marked <b>%(status)s</b>."
+
+msgid "inactive.status_deceased"
+msgstr "deceased"
+
+msgid "inactive.status_renounced"
+msgstr "renounced"
+
+msgid "inactive.status_revoked"
+msgstr "revoked"
+
+msgid "inactive.mistake"
+msgstr "If you think this is a mistake, contact the government. Have your citizen ID ready."
+
+# ── Registration letters (printed from the government admin portal) ───
+
+msgid "letter.explanation"
+msgstr "Your Mēn Samitis registration code. Use it with your citizen ID to create your account. Do not share it with anyone; government staff will never ask for it."
+
+msgid "letter.citizen_id"
+msgstr "Citizen ID:"
+
+msgid "letter.code"
+msgstr "Registration code:"
+
+# ── Error pages ─────────────────────────────────────────────────
+
+#. 403: not allowed to see this page
+msgid "error.forbidden_title"
+msgstr "Ēnu janaus"
+
+msgid "error.forbidden"
+msgstr "Staita ēnu gēteis ad glendantm ki laubam."
+
+#. Added for visitors who are not signed in
+msgid "error.forbidden_login"
+msgstr "Mage kelbetei enbinants."
+
+#. 404
+msgid "error.not_found_title"
+msgstr "Ēnu anites laubes"
+
+msgid "error.not_found"
+msgstr "Bānimi, ne anjants stai ki laubam."
+
+#. 500: something went wrong
+msgid "error.server_title"
+msgstr "Nēlam esti qad weirē"
+
+msgid "error.server"
+msgstr "Bānimi, tngiti qes weiram santm — etjē sagi maks."
+
+#. Title in the browser tab
+msgid "error.expired_short"
+msgstr "Form expired"
+
+msgid "error.expired_title"
+msgstr "This form has expired"
+
+msgid "error.expired"
+msgstr "For your security, the form could not be accepted. Go back, reload the page and try again. Make sure cookies are enabled for kmst.ca."
+
+# ═══ Django's built-in messages ═══════════════════════════════════
 
 # ── Form fields (all forms) ──────────────────────────────────────
 
