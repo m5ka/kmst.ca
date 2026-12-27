@@ -17,3 +17,9 @@ def can_access_government_admin(user) -> bool:
         and user.is_staff
         and user.has_perm("govadmin.access_government_admin")
     )
+
+
+def can_edit_translations(user) -> bool:
+    return can_access_cms_admin(user) and user.has_perm(
+        "translations.edit_translations"
+    )

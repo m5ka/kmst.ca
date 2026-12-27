@@ -26,7 +26,7 @@
     {% for group in groups %}
         <section class="p-section band topic-group a-{{ page.colour }}{% if group.tinted %} is-tinted{% endif %}">
             <div class="row"><div class="col-12">
-                <h2 class="p-heading--3">{{ group.subcategory|default_if_none:"Aljā" }}</h2>
+                <h2 class="p-heading--3">{% if group.subcategory %}{{ group.subcategory }}{% else %}{% text "topic.other" %}{% endif %}</h2>
                 {% if group.subcategory.tagline %}
                     <div class="u-text-max-width">{{ group.subcategory.tagline|richtext }}</div>
                 {% endif %}

@@ -7,10 +7,13 @@ services:
     restart: unless-stopped
     command: >
       sh -c "
+      python -m translations.merge locale var/locale &&
       python manage.py migrate --noinput &&
       python manage.py collectstatic --noinput &&
       gunicorn --bind :8080 --workers 1 --threads 8 --timeout 0 kmstca.wsgi:application
       "
+    volumes:
+      - live_translations:/app/var/locale
     environment:
       - KMSTCA_BASE_URL=$SERVICE_URL_KMSTCA
       - KMSTCA_CSRF_ORIGINS=$SERVICE_URL_KMSTCA
@@ -51,4 +54,5 @@ services:
       timeout: 5s
       retries: 10
 volumes:
+  live_translations:
   postgres_data:

@@ -21,14 +21,14 @@
                 <h1 class="p-heading--1">{{ page.heading }}</h1>
                 {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
                 <form class="p-search-box" action="{% url "search" %}" method="get" role="search">
-                    <label class="u-off-screen" for="id_query">Sagi</label>
+                    <label class="u-off-screen" for="id_query">{% text "search.submit" %}</label>
                     <input type="search" id="id_query" class="p-search-box__input" name="iskatis" autocomplete="off" required{% if page.search_placeholder %} placeholder="{{ page.search_placeholder }}"{% endif %}>
-                    <button type="reset" class="p-search-box__reset"><i class="p-icon--close">Uddā</i></button>
-                    <button type="submit" class="p-search-box__button"><i class="p-icon--search">Sagi</i></button>
+                    <button type="reset" class="p-search-box__reset"><i class="p-icon--close">{% text "search.clear" %}</i></button>
+                    <button type="submit" class="p-search-box__button"><i class="p-icon--search">{% text "search.submit" %}</i></button>
                 </form>
                 {% if page.popular_searches %}
                     <div class="pop">
-                        <span>Frēkis:</span>
+                        <span>{% text "search.popular" %}</span>
                         {% for search in page.popular_searches %}
                             <a href="{% url "search" %}?iskatis={{ search.value|urlencode }}">{{ search.value }}</a>
                         {% endfor %}

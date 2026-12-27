@@ -15,3 +15,6 @@ STORAGES = {
     **STORAGES,  # noqa: F405
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
+
+# Ignore translations edited locally; tests that need live ones make their own.
+LOCALE_PATHS = [REPO_LOCALE_DIR]  # noqa: F405

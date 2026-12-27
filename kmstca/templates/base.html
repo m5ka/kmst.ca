@@ -32,21 +32,21 @@
 
     <body class="{% block body_class %}{% endblock %}">
         {% include "includes/symbols.html" %}
-        <a class="p-link--skip" href="#main">Frawē glaufiktei</a>
+        <a class="p-link--skip" href="#main">{% text "nav.skip" %}</a>
         {% wagtailuserbar %}
 
         <div class="gov">
             <div class="row"><div class="col-12">
                 <details>
-                    <summary><svg class="fl" aria-hidden="true"><use href="#flag"/></svg><span class="toggle">Wārantī saitām Kasnanīs Kmstaimares <i class="bx bx-chevron-down" aria-hidden="true"></i></span></summary>
+                    <summary><svg class="fl" aria-hidden="true"><use href="#flag"/></svg><span class="toggle">{% text "site.official" %} <i class="bx bx-chevron-down" aria-hidden="true"></i></span></summary>
                     <div class="gov__body">
                         <div>
-                            <p class="gov__title">Meiniti kmst.ca nās wārantim</p>
-                            <p>Neudanti aiwē saitās Kasnanīs Kmstaimares kmst.ca-lndenamm. Frai Iswām dailinti leudinām margatjām, sagi aiwē tkistātifalkām (anitamfalkām) ar arni saitames wārants santm.</p>
+                            <p class="gov__title">{{ settings.kmstca.SiteSettings.banner_domain_heading }}</p>
+                            <p>{{ settings.kmstca.SiteSettings.banner_domain_text|linebreaksbr }}</p>
                         </div>
                         <div>
-                            <p class="gov__title">Tnkā esti kī saitām</p>
-                            <p>Arniti https:// Iswām jugantm Je kam wāranti saitami, ar Iswām gebantm tnkē margatjām.</p>
+                            <p class="gov__title">{{ settings.kmstca.SiteSettings.banner_https_heading }}</p>
+                            <p>{{ settings.kmstca.SiteSettings.banner_https_text|linebreaksbr }}</p>
                         </div>
                     </div>
                 </details>
@@ -69,11 +69,11 @@
                     </a>
                     <ul class="p-navigation__items">
                         <li class="p-navigation__item">
-                            <button class="js-menu-toggle p-navigation__link--menu-toggle p-navigation__toggle--open" aria-controls="primary-nav" aria-expanded="false" data-open="Stautā" data-close="Kleude stautām">Stautā</button>
+                            <button class="js-menu-toggle p-navigation__link--menu-toggle p-navigation__toggle--open" aria-controls="primary-nav" aria-expanded="false" data-open="{% text "nav.open" %}" data-close="{% text "nav.close" %}">{% text "nav.open" %}</button>
                         </li>
                     </ul>
                 </div>
-                <nav class="p-navigation__nav" id="primary-nav" aria-label="Glawā">
+                <nav class="p-navigation__nav" id="primary-nav" aria-label="{% text "nav.label" %}">
                     <ul class="p-navigation__items">
                         {% if not current_site.is_default_site %}
                             <li class="p-navigation__item"><a class="p-navigation__link" href="https://kmst.ca"><i class="bx bx-arrow-left" aria-hidden="true"></i>&ensp;kmst.ca</a></li>
@@ -86,10 +86,10 @@
                     </ul>
                     <ul class="p-navigation__items">
                         {% block nav_search %}
-                            <li class="p-navigation__item"><a class="p-navigation__link" href="{% url "search" %}"><i class="p-icon--search is-light"></i>&ensp;Sagitis</a></li>
+                            <li class="p-navigation__item"><a class="p-navigation__link" href="{% url "search" %}"><i class="p-icon--search is-light"></i>&ensp;{% text "nav.search" %}</a></li>
                         {% endblock nav_search %}
                         {% if current_site.is_default_site %}
-                            <li class="p-navigation__item"><a class="p-navigation__link" href="{% url "citizenship:dashboard" %}"><i class="p-icon--user is-light"></i>&ensp;Mēn Samitis</a></li>
+                            <li class="p-navigation__item"><a class="p-navigation__link" href="{% url "citizenship:dashboard" %}"><i class="p-icon--user is-light"></i>&ensp;{% text "identity.name" %}</a></li>
                         {% endif %}
                     </ul>
                 </nav>
@@ -114,7 +114,7 @@
             <svg class="bloom" viewBox="0 0 164 158" aria-hidden="true"><use href="#blossom" fill="currentColor"/></svg>
             <div class="row">
                 <div class="col-3 col-medium-6">
-                    <svg class="bigflag" role="img" aria-label="Brattēn Kasnanīs"><use href="#flag"/></svg>
+                    <svg class="bigflag" role="img" aria-label="{% text "site.flag" %}"><use href="#flag"/></svg>
                     <p><b style="color:#fff">{{ current_site.site_name|default:"kmst.ca" }}</b>{% if settings.kmstca.SiteSettings.subtitle %}<br>{{ settings.kmstca.SiteSettings.subtitle }}{% endif %}</p>
                 </div>
                 {% for column in settings.kmstca.SiteSettings.footer_links %}
@@ -127,7 +127,7 @@
                         </ul>
                     </div>
                 {% endfor %}
-                <div class="col-12 base">&copy;{% now "Y" %} {{ settings.kmstca.SiteSettings.copyright|default:"Kasnanī" }}</div>
+                <div class="col-12 base">&copy;{% now "Y" %} {% if settings.kmstca.SiteSettings.copyright %}{{ settings.kmstca.SiteSettings.copyright }}{% else %}{% text "site.owner" %}{% endif %}</div>
             </div>
         </footer>
         {% endblock site_footer %}

@@ -7,7 +7,7 @@
         {% if news_categories|length > 1 %}
             <div class="p-tabs">
                 <div class="p-tabs__list" role="tablist" aria-label="{{ value.heading }}" data-news-tabs="nlist-{{ block.id|default:"news" }}">
-                    <div class="p-tabs__item"><button class="p-tabs__link" role="tab" aria-selected="true" data-f="all">Alnā</button></div>
+                    <div class="p-tabs__item"><button class="p-tabs__link" role="tab" aria-selected="true" data-f="all">{% text "news.all" %}</button></div>
                     {% for category, label in news_categories %}
                         <div class="p-tabs__item"><button class="p-tabs__link" role="tab" aria-selected="false" data-f="{{ category }}">{{ label }}</button></div>
                     {% endfor %}

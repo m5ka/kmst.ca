@@ -7,6 +7,8 @@ from django.urls import reverse
 from django.utils import translation
 from wagtail.models import Locale
 
+from translations.catalogue import is_key
+
 
 def test_public_site_runs_in_oderian(client, db):
     response = client.get(reverse("citizenship:login"))
@@ -56,6 +58,7 @@ def test_overrides_match_django_messages(settings):
     ours = set().union(
         *(_msgids(p) for p in Path(settings.BASE_DIR, "locale").glob("**/*.po"))
     )
+    ours = {msgid for msgid in ours if not is_key(msgid)}  # see test_text.py
     assert ours, "no Django overrides found"
     assert sorted(ours - known) == []
 

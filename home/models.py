@@ -7,6 +7,7 @@ from wagtail.fields import StreamField
 from wagtail.models import Page
 
 from home.blocks import HomePageBlocks
+from kmstca.text import text
 
 FIXED_BACKGROUNDS = {"notice": "tint", "feature_band": "coal"}
 
@@ -72,7 +73,7 @@ class HomePage(Page):
                 (
                     "news",
                     stream_block.child_blocks["news"].to_python(
-                        {"heading": "Neujases weittī"}
+                        {"heading": text("news.latest")}
                     ),
                 ),
             ],

@@ -36,4 +36,8 @@ COPY --chown=wagtail:wagtail . .
 RUN find locale -name "*.po" -exec sh -c \
     'for po; do msgfmt --check -o "${po%.po}.mo" "$po" || exit 1; done' _ {} +
 
+# Edited translations. Mount a volume here to keep them across deployments; it
+# has to exist in the image so that the volume is writable by this user.
+RUN mkdir -p var/locale
+
 CMD exec gunicorn --bind :$PORT --workers 1 --threads 8 --timeout 0 kmstca.wsgi:application

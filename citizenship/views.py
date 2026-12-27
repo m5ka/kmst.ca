@@ -20,6 +20,7 @@ from citizenship.forms import (
 )
 from citizenship.models import Citizen
 from kmstca.access import can_access_cms_admin, can_access_government_admin
+from kmstca.text import text
 
 
 def _no_citizen_response(request):
@@ -86,7 +87,11 @@ def login_view(request):
     return render(
         request,
         "citizenship/login.html",
-        {"form": form, "next": _safe_next(request) or "", "heading": "Enbina"},
+        {
+            "form": form,
+            "next": _safe_next(request) or "",
+            "heading": text("login.title"),
+        },
     )
 
 
@@ -97,7 +102,7 @@ def login_view(request):
 def register_view(request):
     if request.user.is_authenticated:
         if hasattr(request.user, "citizen"):
-            messages.info(request, "You are already signed in.")
+            messages.info(request, text("register.already_signed_in"))
         # Non-citizen accounts land on the screen explaining their situation.
         return redirect("citizenship:dashboard")
     form = RegistrationForm(request.POST or None, request=request)
@@ -108,12 +113,12 @@ def register_view(request):
             form.add_error(None, GENERIC_REGISTRATION_ERROR)
         else:
             login(request, user, backend="kmstca.auth.ThrottledModelBackend")
-            messages.success(request, "Qrants stai Iswām neudār Mēn Samiteis.")
+            messages.success(request, text("register.done"))
             return redirect("citizenship:dashboard")
     return render(
         request,
         "citizenship/register.html",
-        {"form": form, "heading": "Qre Iswām neudarm"},
+        {"form": form, "heading": text("register.title")},
     )
 
 
@@ -136,12 +141,12 @@ def password_change_view(request):
     if request.method == "POST" and form.is_valid():
         form.save()
         update_session_auth_hash(request, form.user)
-        messages.success(request, "Wandints stai Iswām klaurūnā.")
+        messages.success(request, text("password.changed"))
         return redirect("citizenship:dashboard")
     return render(
         request,
         "citizenship/password_change.html",
-        {"form": form, "heading": "Wandi klaurūnām"},
+        {"form": form, "heading": text("password.change")},
     )
 
 

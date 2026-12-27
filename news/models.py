@@ -7,7 +7,7 @@ from wagtail.fields import StreamField
 from wagtail.models import Page
 
 from kmstca.blocks import KmstcaBlocks
-from news.constants import NewsCategory
+from news.constants import NewsCategory, news_category_choices
 
 
 class TopicTaggedArticle(ItemBase):
@@ -43,7 +43,7 @@ class Article(Page):
     locations = ClusterTaggableManager(
         through="news.LocationTaggedArticle", blank=True, verbose_name="Locations"
     )
-    category = CharField(max_length=64, choices=NewsCategory.choices)
+    category = CharField(max_length=64, choices=news_category_choices)
     author = ForeignKey("kmstca.User", on_delete=PROTECT, related_name="+")
 
     content_panels = Page.content_panels + [

@@ -7,7 +7,7 @@
 {% endif %}
 {% for field in form %}
     <div class="p-form__group p-form-validation{% if field.errors %} is-error{% endif %}">
-        <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <small>(walimnas)</small>{% endif %}</label>
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <small>({% text "field.optional" %})</small>{% endif %}</label>
         <div class="p-form__control">
             {{ field }}
             {% for error in field.errors %}<p class="p-form-validation__message">{{ error }}</p>{% endfor %}

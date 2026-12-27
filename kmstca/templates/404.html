@@ -1,15 +1,15 @@
 {% extends "error_base.html" %}
 
-{% block error_title %}Ēnu anites laubes{% endblock %}
+{% block error_title %}{% text "error.not_found_title" %}{% endblock %}
 {% block error_code %}4<span class="lost__zero">0</span>4{% endblock %}
-{% block error_heading %}Ēnu anites laubes{% endblock %}
-{% block error_lede %}Bānimi, ne anjants stai ki laubam.{% endblock %}
+{% block error_heading %}{% text "error.not_found_title" %}{% endblock %}
+{% block error_lede %}{% text "error.not_found" %}{% endblock %}
 
 {% block error_body %}
     <form class="p-search-box" action="{% url "search" %}" method="get" role="search">
-        <label class="u-off-screen" for="id_query">Sagi</label>
+        <label class="u-off-screen" for="id_query">{% text "search.submit" %}</label>
         <input type="search" id="id_query" class="p-search-box__input" name="iskatis" autocomplete="off" required>
-        <button type="reset" class="p-search-box__reset"><i class="p-icon--close">Uddā</i></button>
-        <button type="submit" class="p-search-box__button"><i class="p-icon--search">Sagi</i></button>
+        <button type="reset" class="p-search-box__reset"><i class="p-icon--close">{% text "search.clear" %}</i></button>
+        <button type="submit" class="p-search-box__button"><i class="p-icon--search">{% text "search.submit" %}</i></button>
     </form>
 {% endblock %}

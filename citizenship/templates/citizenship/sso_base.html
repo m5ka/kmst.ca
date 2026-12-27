@@ -6,8 +6,8 @@
     footer go, and the form sits on an identity-document card.
 {% endcomment %}
 
-{% block title %}{{ heading|default:"Mēn Samitis" }}{% endblock %}
-{% block title_suffix %}| Mēn Samitis{% endblock %}
+{% block title %}{% if heading %}{{ heading }}{% else %}{% text "identity.name" %}{% endif %}{% endblock %}
+{% block title_suffix %}| {% text "identity.name" %}{% endblock %}
 
 {% block body_class %}template-sso{% endblock %}
 
@@ -26,7 +26,7 @@
             <header class="sso__band">
                 <svg class="sso__guilloche" viewBox="0 0 400 168" preserveAspectRatio="none" aria-hidden="true"></svg>
                 <span class="sso__seal" aria-hidden="true"><svg viewBox="0 0 164 158"><use href="#blossom"/></svg></span>
-                <p class="sso__wordmark">Mēn Samitis</p>
+                <p class="sso__wordmark">{% text "identity.name" %}</p>
             </header>
 
             <div class="sso__body">
@@ -40,7 +40,7 @@
             {% block card_foot %}{% endblock %}
         </article>
 
-        <p class="sso__issuer"><svg aria-hidden="true"><use href="#flag"/></svg>{{ settings.kmstca.SiteSettings.copyright|default:"Kasnanī" }}</p>
+        <p class="sso__issuer"><svg aria-hidden="true"><use href="#flag"/></svg>{% if settings.kmstca.SiteSettings.copyright %}{{ settings.kmstca.SiteSettings.copyright }}{% else %}{% text "site.owner" %}{% endif %}</p>
     </div>
 {% endblock %}
 
