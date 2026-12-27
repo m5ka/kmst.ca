@@ -27,6 +27,8 @@ INSTALLED_APPS = [
     "infodesk",
     "citizenship",
     "govadmin",
+    "translations",  # before rosetta, to override its templates
+    "rosetta",
     "wagtail.contrib.forms",
     "wagtail.contrib.redirects",
     "wagtail.contrib.settings",
@@ -230,7 +232,18 @@ django.conf.locale.LANG_INFO = {
 # project's code, and comments out every entry it can't find there, which is
 # all of Django's. If you ever start marking strings for translation, give them
 # their own directory first, listed before this one.
-LOCALE_PATHS = [BASE_DIR / "locale"]
+#
+# Staff edit translations on the live site, under "Translations" in the CMS. The
+# editor (django-rosetta) works on a copy in LIVE_LOCALE_DIR, a persistent volume
+# in production, which translations.merge updates from locale/ on every start.
+# Whatever has no translation there falls back to locale/.
+REPO_LOCALE_DIR = BASE_DIR / "locale"
+LIVE_LOCALE_DIR = BASE_DIR / "var" / "locale"
+LOCALE_PATHS = [LIVE_LOCALE_DIR, REPO_LOCALE_DIR]
+
+ROSETTA_ACCESS_CONTROL_FUNCTION = "kmstca.access.can_edit_translations"
+ROSETTA_EXCLUDED_PATHS = [str(REPO_LOCALE_DIR)]
+ROSETTA_SHOW_OCCURRENCES = False
 
 # Wagtail page content is in Oderian; the Wagtail admin UI stays in English.
 WAGTAIL_CONTENT_LANGUAGES = LANGUAGES

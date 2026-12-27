@@ -8,6 +8,7 @@ requires-python = ">=3.13"
 dependencies = [
     "django>=6.1",
     "django-minify-html>=1.14.0",
+    "django-rosetta==0.10.4",
     "django-storages[s3]>=1.14.6",
     "environs>=15.1.0",
     "gunicorn>=26.1.0",
@@ -38,6 +39,7 @@ include = [
   "search/**/*.py",
   "citizenship/**/*.py",
   "govadmin/**/*.py",
+  "translations/**/*.py",
   "manage.py"
 ]
 exclude = [
@@ -47,6 +49,7 @@ exclude = [
   "news/migrations/*.py",
   "citizenship/migrations/*.py",
   "govadmin/migrations/*.py",
+  "translations/migrations/*.py",
   "kmstca/settings/*.py"
 ]
 line-length = 88
